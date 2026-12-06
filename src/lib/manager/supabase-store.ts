@@ -5,17 +5,17 @@ import type { Book, Expense, NewSale, SaleBalance, ShopStore, SmsKind, SmsStatus
 
 type BookRow = {
   id: string; title: string; level: Book["level"]; class_label: string; subject: string; grp: string | null;
-  publisher: string; edition: string; price: number | null; stock: Book["stock"]; color: Book["color"]; is_new: boolean;
+  publisher: string; edition: string; price: number | null; stock: Book["stock"]; color: Book["color"]; is_new: boolean; image_url: string | null;
 };
 
 const toBook = (r: BookRow): Book => ({
   id: r.id, title: r.title, level: r.level, classLabel: r.class_label, subject: r.subject, group: r.grp ?? undefined,
-  publisher: r.publisher, edition: r.edition, price: r.price, stock: r.stock, color: r.color, isNew: r.is_new,
+  publisher: r.publisher, edition: r.edition, price: r.price, stock: r.stock, color: r.color, isNew: r.is_new, image: r.image_url,
 });
 
 const fromBook = (b: Book): BookRow => ({
   id: b.id, title: b.title, level: b.level, class_label: b.classLabel, subject: b.subject, grp: b.group ?? null,
-  publisher: b.publisher, edition: b.edition, price: b.price, stock: b.stock, color: b.color, is_new: !!b.isNew,
+  publisher: b.publisher, edition: b.edition, price: b.price, stock: b.stock, color: b.color, is_new: !!b.isNew, image_url: b.image ?? null,
 });
 
 function check<T>(res: { data: T | null; error: { message: string } | null }): T {
@@ -44,6 +44,12 @@ export class SupabaseStore implements ShopStore {
   }
   async saveBook(b: Book) {
     check(await this.db.from("books").upsert({ ...fromBook(b), updated_at: new Date().toISOString() }));
+  }
+  async uploadPhoto(bookId: string, photo: Blob) {
+    const ext = photo.type === "image/webp" ? "webp" : "jpg";
+    const path = `${bookId}-${Date.now()}.${ext}`;
+    check(await this.db.storage.from("book-photos").upload(path, photo, { contentType: photo.type, cacheControl: "31536000" }));
+    return this.db.storage.from("book-photos").getPublicUrl(path).data.publicUrl;
   }
   async deleteBook(id: string) { check(await this.db.from("books").delete().eq("id", id)); }
 

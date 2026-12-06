@@ -14,7 +14,7 @@ There are four parts. Do them in order. All of it fits in the free plans; only S
 ## 1. Supabase: database and logins
 
 1. Sign in at [supabase.com](https://supabase.com) and click **New project**. Pick the **Singapore** or **Mumbai** region, the closest to Bangladesh. Save the database password somewhere safe.
-2. Open **SQL Editor → New query**. Paste all of `supabase/migrations/0001_shop.sql` and click **Run**. Then do the same with `supabase/migrations/0002_sms.sql`.
+2. Open **SQL Editor → New query**. Paste all of `supabase/migrations/0001_shop.sql` and click **Run**. Then do the same with `supabase/migrations/0002_sms.sql`, and then `supabase/migrations/0003_photos.sql` (adds book photos and the `book-photos` storage bucket).
 3. Go to **Authentication → Sign In / Providers** and turn **off** "Allow new users to sign up". Only people you add yourself can log in.
 4. Go to **Authentication → Users → Add user** and create your father's login with an email and password. Copy the new user's **UID**.
 5. Back in the SQL Editor, run this with the UID you copied:

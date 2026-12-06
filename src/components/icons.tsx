@@ -58,3 +58,6 @@ export const CheckIcon = (p: IconProps) => (
 export const BellIcon = (p: IconProps) => (
   <Svg {...p}><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z" /><path d="M10 21h4" /></Svg>
 );
+export const CameraIcon = (p: IconProps) => (
+  <Svg {...p}><rect x="3" y="6" width="18" height="13" rx="2" /><circle cx="12" cy="12.5" r="3.5" /><path d="M8 6l1.5-2h5L16 6" /></Svg>
+);

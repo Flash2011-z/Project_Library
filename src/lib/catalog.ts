@@ -36,7 +36,7 @@ export const stockInfo: Record<Stock, { label: string; className: string }> = {
 
 type BookRow = {
   id: string; title: string; level: LevelId; class_label: string; subject: string; grp: string | null;
-  publisher: string; edition: string; price: number | null; stock: Stock; color: Book["color"]; is_new: boolean;
+  publisher: string; edition: string; price: number | null; stock: Stock; color: Book["color"]; is_new: boolean; image_url: string | null;
 };
 
 let cache: Promise<Book[]> | null = null;
@@ -61,7 +61,7 @@ async function loadBooks(): Promise<Book[]> {
   const rows = (await res.json()) as BookRow[];
   return rows.map((r) => ({
     id: r.id, title: r.title, level: r.level, classLabel: r.class_label, subject: r.subject, group: r.grp ?? undefined,
-    publisher: r.publisher, edition: r.edition, price: r.price, stock: r.stock, color: r.color, isNew: r.is_new,
+    publisher: r.publisher, edition: r.edition, price: r.price, stock: r.stock, color: r.color, isNew: r.is_new, image: r.image_url,
   }));
 }
 
