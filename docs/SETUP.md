@@ -35,5 +35,5 @@ In the manager, open **বই** and add the real books. With Supabase connected,
 
 ## What is not done yet (step 4)
 
-- SMS: receipts and reminders are saved in the `sms_queue` table as "pending". Step 4 connects a Bangladeshi SMS gateway that sends them, and adds the automatic overdue reminders.
+- SMS: receipts, reminders and "it's back in stock" messages are saved in the `sms_queue` table as "pending". (When your father changes a book from "শেষ" to in stock, a database trigger queues an SMS for everyone who asked.) Step 4 connects a Bangladeshi SMS gateway that sends them, and adds the automatic overdue reminders.
 - Hosting on Cloudflare Pages and the automatic rebuild when books change.

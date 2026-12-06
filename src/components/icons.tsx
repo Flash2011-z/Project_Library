@@ -49,3 +49,12 @@ export const PenIcon = (p: IconProps) => (
 export const ArrowIcon = (p: IconProps) => (
   <Svg {...p}><path d="M5 12h14M13 6l6 6-6 6" /></Svg>
 );
+export const PlusIcon = (p: IconProps) => (
+  <Svg {...p}><path d="M12 5v14M5 12h14" /></Svg>
+);
+export const CheckIcon = (p: IconProps) => (
+  <Svg {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></Svg>
+);
+export const BellIcon = (p: IconProps) => (
+  <Svg {...p}><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z" /><path d="M10 21h4" /></Svg>
+);

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AddToList } from "@/components/AddToList";
 import { BookCover } from "@/components/BookCover";
+import { ListButton } from "@/components/ListButton";
 import { BackIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StockPill } from "@/components/StockPill";
@@ -39,11 +41,12 @@ export default async function BookPage({ params }: PageProps<"/books/[id]">) {
     <>
       <div className="bg-red text-cream">
         <div className="mx-auto max-w-5xl px-5 pt-4 pb-7">
-          <header className="flex items-center justify-between">
+          <header className="flex items-center justify-between gap-3">
             <Link href="/books/" aria-label="ফিরে যান" className="flex size-11 items-center justify-center rounded-full bg-cream/15 transition-colors hover:bg-cream/25">
               <BackIcon />
             </Link>
             <Link href="/" className="font-display text-[22px] text-[#ffd68c]">{shop.name}</Link>
+            <ListButton />
           </header>
           <div className="rise mt-4 flex items-end gap-5">
             <BookCover book={book} size="lg" />
@@ -64,7 +67,11 @@ export default async function BookPage({ params }: PageProps<"/books/[id]">) {
       </div>
 
       <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-5 pt-5 md:grid md:grid-cols-2 md:gap-8">
-        <dl className="rise rise-2 grid grid-cols-2 gap-2 self-start">
+        <div className="rise flex flex-col gap-4 self-start">
+        <div className="w-full max-w-sm">
+          <AddToList book={book} detail={subtitle(book)} size="large" />
+        </div>
+        <dl className="grid grid-cols-2 gap-2">
           {facts.map((f) => (
             <div key={f.k} className="rounded-xl border-[1.5px] border-line bg-card px-3 py-2.5">
               <dt className="text-xs text-muted">{f.k}</dt>
@@ -72,6 +79,7 @@ export default async function BookPage({ params }: PageProps<"/books/[id]">) {
             </div>
           ))}
         </dl>
+        </div>
 
         <div className="rise rise-3 flex flex-col gap-6">
           {related.length > 0 && (
