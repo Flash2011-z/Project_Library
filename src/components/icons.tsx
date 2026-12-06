@@ -43,6 +43,9 @@ export const BookIcon = (p: IconProps) => (
 export const ListIcon = (p: IconProps) => (
   <Svg {...p}><path d="M9 6h11M9 12h11M9 18h11" /><path d="M4 6h.01M4 12h.01M4 18h.01" /></Svg>
 );
+export const PenIcon = (p: IconProps) => (
+  <Svg {...p}><path d="M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16z" /><path d="M14 7l3 3" /></Svg>
+);
 export const ArrowIcon = (p: IconProps) => (
   <Svg {...p}><path d="M5 12h14M13 6l6 6-6 6" /></Svg>
 );

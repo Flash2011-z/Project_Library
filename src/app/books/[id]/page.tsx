@@ -8,7 +8,7 @@ import { StockPill } from "@/components/StockPill";
 import { WhatsAppBar } from "@/components/WhatsAppBar";
 import { shop, whatsappLink } from "@/config/shop";
 import { taka } from "@/lib/bn";
-import { askMessage, getBook, getBooks, getRelated } from "@/lib/catalog";
+import { askMessage, getBook, getBooks, getRelated, levelLabel, subtitle } from "@/lib/catalog";
 
 export const dynamicParams = false;
 
@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/books/[id]">): Promise<Metadata> {
   const book = await getBook((await params).id);
-  return book ? { title: `${book.title}, ${book.classLabel}` } : {};
+  return book ? { title: book.classLabel ? `${book.title}, ${book.classLabel}` : book.title } : {};
 }
 
 export default async function BookPage({ params }: PageProps<"/books/[id]">) {
@@ -28,11 +28,12 @@ export default async function BookPage({ params }: PageProps<"/books/[id]">) {
   const related = await getRelated(book);
   const message = askMessage(book);
   const facts = [
+    { k: "ধরন", v: levelLabel(book.level) },
     { k: "শ্রেণি", v: book.classLabel },
-    { k: book.group ? "বিভাগ" : "বিষয়", v: book.group ?? book.subject },
+    { k: book.group ? "বিভাগ" : "বিষয়", v: book.group || book.subject },
     { k: "প্রকাশক", v: book.publisher },
     { k: "সংস্করণ", v: book.edition },
-  ];
+  ].filter((f) => f.v);
 
   return (
     <>
@@ -50,7 +51,7 @@ export default async function BookPage({ params }: PageProps<"/books/[id]">) {
               <StockPill stock={book.stock} />
               <h1 className="text-[26px] font-bold leading-tight md:text-4xl">{book.title}</h1>
               <p className="text-[15px] text-[#ffe3b3]">
-                {book.classLabel} · {book.edition} শিক্ষাবর্ষ
+                {subtitle(book)}
               </p>
               {book.price ? (
                 <p className="text-[22px] font-bold">{taka(book.price)}</p>
@@ -82,7 +83,7 @@ export default async function BookPage({ params }: PageProps<"/books/[id]">) {
                     <BookCover book={r} size="sm" />
                     <span className="text-sm font-semibold leading-snug">
                       {r.title}
-                      <span className="block text-xs font-normal text-muted">{r.classLabel}</span>
+                      <span className="block text-xs font-normal text-muted">{subtitle(r)}</span>
                     </span>
                   </Link>
                 ))}

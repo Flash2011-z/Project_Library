@@ -19,11 +19,11 @@ $$;
 create table books (
   id text primary key,                       -- used in the URL, e.g. 'gonit-8'
   title text not null,
-  level text not null check (level in ('primary','junior','ssc','hsc','guide')),
-  class_label text not null,
-  subject text not null,
+  level text not null,                       -- section id from src/lib/catalog.ts (primary, ssc, madrasa, stationery, ...)
+  class_label text not null default '',
+  subject text not null default '',
   grp text,                                  -- বিজ্ঞান / মানবিক / ব্যবসায় শিক্ষা
-  publisher text not null default 'NCTB',
+  publisher text not null default '',
   edition text not null default '',
   price integer check (price >= 0),          -- null = "message for price"
   stock text not null default 'in' check (stock in ('in','low','out')),

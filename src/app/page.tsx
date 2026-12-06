@@ -1,15 +1,14 @@
 import Link from "next/link";
 import { BookCover } from "@/components/BookCover";
-import { ArrowIcon, BookIcon, ChatIcon } from "@/components/icons";
+import { ArrowIcon, BookIcon, ChatIcon, PenIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StitchBand } from "@/components/StitchBand";
 import { StockPill } from "@/components/StockPill";
 import { WhatsAppBar } from "@/components/WhatsAppBar";
 import { shop, whatsappLink } from "@/config/shop";
-import { getBooks, getNewBooks, levels } from "@/lib/catalog";
+import { getBooks, getNewBooks, levels, subtitle } from "@/lib/catalog";
 
-const levelColors = ["bg-red", "bg-teal", "bg-[#c7820c]", "bg-plum", "bg-[#2a1a14]"];
 const listMessage = "আসসালামু আলাইকুম। আমার সন্তানের স্কুলের বইয়ের তালিকা পাঠাচ্ছি। পুরো সেট কত পড়বে জানাবেন?";
 
 export default async function Home() {
@@ -28,12 +27,12 @@ export default async function Home() {
           <div className="relative flex flex-col gap-3">
             <p className="text-sm font-semibold text-[#ffd68c]">{shop.area}, বাগেরহাট</p>
             <h1 className="font-display text-[40px] leading-[1.15] md:text-6xl">
-              প্রথম শ্রেণি থেকে
+              স্কুল থেকে অনার্স,
               <br />
-              HSC, সব পাঠ্যবই
+              সব বই এক দোকানে
             </h1>
             <p className="max-w-md text-[15px] leading-relaxed md:text-lg">
-              NCTB-র সব বই, গাইড আর খাতা-কলম। স্কুলের বইয়ের তালিকার ছবি WhatsApp-এ পাঠান, পুরো সেট রেডি করে রাখব।
+              স্কুল-মাদ্রাসার পাঠ্যবই, অনার্স-ডিগ্রির বই, কুরআন শরীফ, গাইড আর খাতা-কলম। বইয়ের তালিকার ছবি WhatsApp-এ পাঠান, পুরো সেট রেডি করে রাখব।
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
               <Link href="/books/" className="flex h-12 items-center gap-2 rounded-xl bg-cream px-5 font-bold text-red transition-transform hover:-translate-y-0.5">
@@ -56,16 +55,16 @@ export default async function Home() {
 
         {/* Browse by class */}
         <section className="rise rise-2" aria-labelledby="by-class">
-          <h2 id="by-class" className="mb-3 text-xl font-bold">শ্রেণি অনুযায়ী খুঁজুন</h2>
+          <h2 id="by-class" className="mb-3 text-xl font-bold">কী খুঁজছেন?</h2>
           <nav className="grid grid-cols-5 gap-2 sm:gap-3">
-            {levels.map((l, i) => (
+            {levels.map((l) => (
               <Link
                 key={l.id}
                 href={`/books/?level=${l.id}`}
                 className="flex flex-col items-center gap-1.5 rounded-2xl border-[1.5px] border-line bg-card px-1 py-3 text-center transition-transform hover:-translate-y-0.5"
               >
-                <span aria-hidden="true" className={`flex size-9 items-center justify-center rounded-full text-cream ${levelColors[i]}`}>
-                  <BookIcon size={18} />
+                <span aria-hidden="true" className={`flex size-9 items-center justify-center rounded-full text-cream ${l.color}`}>
+                  {l.isBook ? <BookIcon size={18} /> : <PenIcon size={18} />}
                 </span>
                 <span className="text-[13px] font-bold leading-tight sm:text-[15px]">{l.label}</span>
                 <span className="hidden text-xs text-muted sm:block">{l.hint}</span>
@@ -107,7 +106,7 @@ export default async function Home() {
             {newBooks.map((b) => (
               <Link key={b.id} href={`/books/${b.id}/`} className="flex w-32 shrink-0 snap-start flex-col gap-2 sm:w-auto">
                 <BookCover book={b} />
-                <span className="text-[13px] text-muted">{b.classLabel}</span>
+                <span className="truncate text-[13px] text-muted">{subtitle(b)}</span>
                 <StockPill stock={b.stock} />
               </Link>
             ))}

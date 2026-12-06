@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BookCover } from "@/components/BookCover";
 import { ChatIcon, SearchIcon } from "@/components/icons";
 import { StockPill } from "@/components/StockPill";
 import { whatsappLink } from "@/config/shop";
 import { toBn } from "@/lib/bn";
-import { askMessage, levels, type Book, type LevelId } from "@/lib/catalog";
+import { askMessage, levels, subtitle, type Book, type LevelId } from "@/lib/catalog";
 
 type Filter = LevelId | "all";
 
@@ -26,6 +26,12 @@ export function CatalogFromUrl({ books }: { books: Book[] }) {
 export function CatalogView({ books, initialLevel }: { books: Book[]; initialLevel: Filter }) {
   const [level, setLevel] = useState<Filter>(initialLevel);
   const [query, setQuery] = useState("");
+  const chipRow = useRef<HTMLDivElement>(null);
+
+  // Bring the chosen section's chip into view (the row scrolls sideways on phones).
+  useEffect(() => {
+    chipRow.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [level]);
 
   const shown = useMemo(() => {
     const q = toBn(query.trim().toLowerCase());
@@ -48,12 +54,12 @@ export function CatalogView({ books, initialLevel }: { books: Book[]; initialLev
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="বিষয় বা শ্রেণি লিখুন, যেমন: গণিত ৮ম"
+          placeholder="বই, বিষয় বা শ্রেণি, যেমন: গণিত ৮ম"
           className="h-full flex-1 bg-transparent text-base outline-none placeholder:text-muted"
         />
       </label>
 
-      <div role="group" aria-label="শ্রেণি" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5">
+      <div ref={chipRow} role="group" aria-label="ধরন" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5">
         {chips.map((c) => {
           const on = level === c.id;
           return (
@@ -84,7 +90,7 @@ export function CatalogView({ books, initialLevel }: { books: Book[]; initialLev
               <div className="flex min-w-0 flex-col gap-0.5">
                 <span className="text-base font-bold leading-snug">{b.title}</span>
                 <span className="text-[13px] text-muted">
-                  {b.classLabel} · {b.group ?? b.subject}
+                  {subtitle(b)}
                 </span>
                 <StockPill stock={b.stock} />
               </div>

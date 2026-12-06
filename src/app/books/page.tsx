@@ -8,14 +8,14 @@ import { whatsappLink } from "@/config/shop";
 import { getBooks } from "@/lib/catalog";
 import { CatalogFromUrl, CatalogView } from "./CatalogView";
 
-export const metadata: Metadata = { title: "পাঠ্যবই খুঁজুন" };
+export const metadata: Metadata = { title: "বই খুঁজুন" };
 
 export default async function BooksPage() {
   const books = await getBooks();
   return (
     <>
       <StitchBand thin />
-      <SiteHeader backHref="/" title="পাঠ্যবই খুঁজুন" />
+      <SiteHeader backHref="/" title="বই খুঁজুন" />
       <main className="mx-auto w-full max-w-5xl px-5 pt-2">
         <Suspense fallback={<CatalogView books={books} initialLevel="all" />}>
           <CatalogFromUrl books={books} />

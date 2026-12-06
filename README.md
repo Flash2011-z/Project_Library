@@ -22,7 +22,7 @@ npm run dev      # open http://localhost:3000
 | --- | --- |
 | Shop name, address, hours, WhatsApp number | `src/config/shop.ts` |
 | Books (sample data for now) | `src/data/books.ts` |
-| Classes / levels and stock labels | `src/lib/catalog.ts` |
+| Shop sections (school, madrasa, honours, stationery…) and stock labels | `src/lib/catalog.ts` |
 | Colours, fonts, dark mode | `src/app/globals.css` |
 | Home page | `src/app/page.tsx` |
 | Shop manager pages | `src/app/manage/` |
