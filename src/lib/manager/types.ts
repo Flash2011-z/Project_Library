@@ -55,6 +55,8 @@ export interface ShopStore {
   // books
   listBooks(): Promise<Book[]>;
   saveBook(book: Book): Promise<void>;
+  /** Stores a compressed photo and returns its public URL. */
+  uploadPhoto(bookId: string, photo: Blob): Promise<string>;
   deleteBook(id: string): Promise<void>;
   // sales and baki
   recordSale(sale: NewSale): Promise<void>;

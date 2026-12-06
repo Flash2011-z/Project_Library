@@ -22,6 +22,7 @@ export type Book = {
   stock: Stock;
   color: "teal" | "red" | "marigold" | "plum" | "ink";
   isNew?: boolean;
+  image?: string | null; // photo URL; without one a drawn cover is shown
 };
 
 export const books: Book[] = [

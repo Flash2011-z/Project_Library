@@ -78,6 +78,15 @@ export class DemoStore implements ShopStore {
     if (i >= 0) d.books[i] = book; else d.books.unshift(book);
     save(d);
   }
+  async uploadPhoto(_bookId: string, photo: Blob) {
+    // Demo: keep the (already compressed) photo inside the browser as a data URL.
+    return await new Promise<string>((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result as string);
+      r.onerror = () => reject(new Error("ছবি পড়া গেল না।"));
+      r.readAsDataURL(photo);
+    });
+  }
   async deleteBook(bookId: string) { const d = load(); d.books = d.books.filter((b) => b.id !== bookId); save(d); }
 
   async recordSale(s: NewSale) {

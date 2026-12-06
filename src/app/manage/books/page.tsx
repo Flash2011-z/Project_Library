@@ -7,7 +7,9 @@ import { useLoad } from "@/components/manage/useLoad";
 import { StockPill } from "@/components/StockPill";
 import { parseAmount, taka, toBn } from "@/lib/bn";
 import { isBookCategory, levels, subtitle } from "@/lib/catalog";
+import { compressPhoto } from "@/lib/manager/photo";
 import { getStore } from "@/lib/manager/store";
+import { CameraIcon } from "@/components/icons";
 import type { Book } from "@/lib/manager/types";
 
 const colors: { id: Book["color"]; className: string; label: string }[] = [
@@ -71,6 +73,23 @@ function BookForm({ initial, isNew, onClose }: { initial: Book; isNew: boolean; 
   const [b, setB] = useState<Book>(initial);
   const [priceText, setPriceText] = useState(initial.price ? toBn(initial.price) : "");
   const [busy, setBusy] = useState(false);
+  const [photoBusy, setPhotoBusy] = useState(false);
+
+  async function pickPhoto(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setPhotoBusy(true); setError(null);
+    try {
+      const small = await compressPhoto(file);
+      const url = await store.uploadPhoto(b.id, small);
+      setB((x) => ({ ...x, image: url }));
+    } catch (err) {
+      setError("ছবি আপলোড হয়নি: " + (err as Error).message);
+    } finally {
+      setPhotoBusy(false);
+    }
+  }
   const [error, setError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const set = (patch: Partial<Book>) => setB((x) => ({ ...x, ...patch }));
@@ -93,7 +112,19 @@ function BookForm({ initial, isNew, onClose }: { initial: Book; isNew: boolean; 
 
       <div className="flex items-center gap-4 rounded-2xl bg-red p-4">
         <div className="w-24"><BookCover book={{ ...b, title: b.title || "বইয়ের নাম" }} /></div>
-        <p className="text-sm text-cream">ওয়েবসাইটে বইটি এভাবে দেখাবে। নিচ থেকে রং বদলাতে পারেন।</p>
+        <div className="flex flex-1 flex-col gap-2">
+          <label className={`flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-cream px-3 text-[15px] font-bold text-red ${photoBusy ? "opacity-60" : ""}`}>
+            <CameraIcon size={18} />
+            {photoBusy ? "ছবি তৈরি হচ্ছে…" : b.image ? "ছবি বদলান" : "ছবি তুলুন / দিন"}
+            {/* No `capture` attribute, so phones offer both the camera and the gallery. */}
+            <input type="file" accept="image/*" className="sr-only" disabled={photoBusy} onChange={pickPhoto} />
+          </label>
+          {b.image ? (
+            <button type="button" onClick={() => set({ image: null })} className="text-sm font-semibold text-cream underline underline-offset-4">ছবি সরান</button>
+          ) : (
+            <p className="text-xs leading-snug text-[#ffe3b3]">ছবি না দিলে এই রঙের মলাট দেখাবে।</p>
+          )}
+        </div>
       </div>
 
       <Field label={bookish ? "বইয়ের নাম" : "জিনিসের নাম"}><input value={b.title} onChange={(e) => set({ title: e.target.value })} className={inputClass} /></Field>
@@ -137,7 +168,7 @@ function BookForm({ initial, isNew, onClose }: { initial: Book; isNew: boolean; 
       </label>
 
       <ErrorNote message={error} />
-      <PrimaryButton type="button" disabled={busy} onClick={save}>{busy ? "সেভ হচ্ছে…" : "সেভ করুন"}</PrimaryButton>
+      <PrimaryButton type="button" disabled={busy || photoBusy} onClick={save}>{busy ? "সেভ হচ্ছে…" : "সেভ করুন"}</PrimaryButton>
       {!isNew && (
         confirmDelete ? (
           <button type="button" onClick={() => store.deleteBook(b.id).then(onClose)} className="h-12 rounded-2xl bg-red font-bold text-cream">হ্যাঁ, বইটি মুছে ফেলুন</button>
