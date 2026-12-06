@@ -1,6 +1,6 @@
 # ইসলামিয়া লাইব্রেরি · Islamia Library
 
-Website for Islamia Library, a textbook shop in [Upazila] Sadar.
+Website for Islamia Library, a textbook shop in Rayenda Bazar, Sarankhola, Bagerhat.
 
 - **Public site** (this code, step 2): a phone-first catalog of textbooks by class. Customers browse and tap a button that opens the shop's WhatsApp with a message already written.
 - **Shop manager** (step 3, coming next): a private Bangla app for sales, expenses, the baki ledger and SMS.

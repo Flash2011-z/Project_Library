@@ -26,7 +26,7 @@ export default function Home() {
         <section className="rise relative overflow-hidden rounded-3xl bg-red p-6 text-cream md:grid md:grid-cols-[1.3fr_1fr] md:items-center md:gap-8 md:p-10">
           <div aria-hidden="true" className="pointer-events-none absolute inset-2 rounded-[18px] border-2 border-dashed border-[#ffd68c]/55" />
           <div className="relative flex flex-col gap-3">
-            <p className="text-sm font-semibold text-[#ffd68c]">{shop.area} · বাংলাদেশ</p>
+            <p className="text-sm font-semibold text-[#ffd68c]">{shop.area}, বাগেরহাট</p>
             <h1 className="font-display text-[40px] leading-[1.15] md:text-6xl">
               প্রথম শ্রেণি থেকে
               <br />

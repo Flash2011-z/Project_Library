@@ -2,14 +2,13 @@
 export const shop = {
   name: "ইসলামিয়া লাইব্রেরি",
   nameEn: "Islamia Library",
-  // TODO: fill in the real details.
-  area: "[উপজেলা] সদর",
-  address: "[দোকানের ঠিকানা], [উপজেলা] সদর, [জেলা]",
-  hours: "প্রতিদিন সকাল ৯টা – রাত ৯টা",
-  // WhatsApp number in international format, digits only (8801XXXXXXXXX).
-  whatsapp: "8801000000000",
-  phoneDisplay: "০১XXX-XXXXXX",
-  mapUrl: "https://maps.google.com/?q=Islamia+Library",
+  area: "রায়েন্দা বাজার, শরণখোলা",
+  address: "রায়েন্দা বাজার, শরণখোলা, বাগেরহাট",
+  hours: "সকাল ৯টা – রাত ১০টা",
+  // WhatsApp number in international format, digits only.
+  whatsapp: "8801716480658",
+  phoneDisplay: "০১৭১৬-৪৮০৬৫৮",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Rayenda+Bazar+Sarankhola+Bagerhat",
 };
 
 export function whatsappLink(message?: string) {
