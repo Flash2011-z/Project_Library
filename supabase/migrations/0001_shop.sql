@@ -19,7 +19,7 @@ $$;
 create table books (
   id text primary key,                       -- used in the URL, e.g. 'gonit-8'
   title text not null,
-  level text not null,                       -- section id from src/lib/catalog.ts (primary, ssc, madrasa, stationery, ...)
+  level text not null,                       -- section id from src/lib/catalog.ts (primary, ssc, madrasa, test, stationery, ...)
   class_label text not null default '',
   subject text not null default '',
   grp text,                                  -- বিজ্ঞান / মানবিক / ব্যবসায় শিক্ষা

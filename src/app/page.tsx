@@ -9,7 +9,7 @@ import { WhatsAppBar } from "@/components/WhatsAppBar";
 import { shop, whatsappLink } from "@/config/shop";
 import { getBooks, getNewBooks, levels, subtitle } from "@/lib/catalog";
 
-const listMessage = "আসসালামু আলাইকুম। আমার সন্তানের স্কুলের বইয়ের তালিকা পাঠাচ্ছি। পুরো সেট কত পড়বে জানাবেন?";
+const listMessage = "আসসালামু আলাইকুম। গাইড ও বইয়ের তালিকা পাঠাচ্ছি। সব মিলিয়ে কত পড়বে জানাবেন?";
 
 export default async function Home() {
   const newBooks = await getNewBooks();
@@ -27,12 +27,12 @@ export default async function Home() {
           <div className="relative flex flex-col gap-3">
             <p className="text-sm font-semibold text-[#ffd68c]">{shop.area}, বাগেরহাট</p>
             <h1 className="font-display text-[40px] leading-[1.15] md:text-6xl">
-              স্কুল থেকে অনার্স,
+              সব শ্রেণির গাইড,
               <br />
-              সব বই এক দোকানে
+              এক দোকানে
             </h1>
             <p className="max-w-md text-[15px] leading-relaxed md:text-lg">
-              স্কুল-মাদ্রাসার পাঠ্যবই, অনার্স-ডিগ্রির বই, কুরআন শরীফ, গাইড আর খাতা-কলম। বইয়ের তালিকার ছবি WhatsApp-এ পাঠান, পুরো সেট রেডি করে রাখব।
+              প্রথম শ্রেণি থেকে অনার্স, স্কুল ও মাদ্রাসার গাইড, টেস্ট পেপার, HSC-র বাংলা-ইংরেজি বই, অনার্স-ডিগ্রির বই, কুরআন শরীফ আর খাতা-কলম। তালিকার ছবি WhatsApp-এ পাঠান, সব রেডি করে রাখব।
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
               <Link href="/books/" className="flex h-12 items-center gap-2 rounded-xl bg-cream px-5 font-bold text-red transition-transform hover:-translate-y-0.5">
@@ -77,7 +77,7 @@ export default async function Home() {
         <section className="rise rise-3 rounded-3xl border-2 border-dashed border-teal bg-card p-6" aria-labelledby="book-list">
           <h2 id="book-list" className="font-display text-[26px] text-teal">পুরো সেট এক বারে</h2>
           <ol className="mt-4 grid gap-3 sm:grid-cols-3">
-            {["স্কুলের বইয়ের তালিকার ছবি তুলুন", "WhatsApp-এ আমাদের পাঠান", "আমরা সেট রেডি করে দাম জানাব, এসে নিয়ে যান"].map((step, i) => (
+            {["কোন কোন গাইড লাগবে, তালিকার ছবি তুলুন", "WhatsApp-এ আমাদের পাঠান", "আমরা সেট রেডি করে দাম জানাব, এসে নিয়ে যান"].map((step, i) => (
               <li key={step} className="flex items-center gap-3 text-[15px]">
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-marigold font-bold text-ink">
                   {["১", "২", "৩"][i]}
@@ -99,7 +99,7 @@ export default async function Home() {
         {/* New arrivals */}
         <section className="rise rise-4" aria-labelledby="new-books">
           <div className="mb-3 flex items-baseline justify-between">
-            <h2 id="new-books" className="text-xl font-bold">নতুন বছরের বই এসেছে</h2>
+            <h2 id="new-books" className="text-xl font-bold">নতুন বছরের গাইড এসেছে</h2>
             <Link href="/books/" className="text-sm font-semibold text-red">সব দেখুন</Link>
           </div>
           <div className="no-scrollbar -mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0">

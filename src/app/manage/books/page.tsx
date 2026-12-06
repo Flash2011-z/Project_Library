@@ -20,7 +20,7 @@ const colors: { id: Book["color"]; className: string; label: string }[] = [
 
 const blank = (): Book => ({
   id: "b-" + Date.now().toString(36),
-  title: "", level: "ssc", classLabel: "", subject: "", publisher: "NCTB",
+  title: "", level: "ssc", classLabel: "", subject: "", publisher: "",
   edition: toBn(new Date().getFullYear() + 1), price: null, stock: "in", color: "teal", isNew: true,
 });
 

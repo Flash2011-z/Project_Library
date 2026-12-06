@@ -7,15 +7,15 @@ export type { Book, LevelId, Stock };
  * `isBook: false` marks non-book items (no class, publisher or edition).
  */
 export const levels: { id: LevelId; label: string; hint: string; color: string; isBook: boolean }[] = [
-  { id: "primary", label: "প্রাথমিক", hint: "১ম–৫ম শ্রেণি", color: "bg-red", isBook: true },
-  { id: "junior", label: "৬ষ্ঠ–৮ম", hint: "নিম্ন মাধ্যমিক", color: "bg-teal", isBook: true },
-  { id: "ssc", label: "SSC", hint: "৯ম–১০ম শ্রেণি", color: "bg-[#c7820c]", isBook: true },
-  { id: "hsc", label: "HSC", hint: "একাদশ–দ্বাদশ", color: "bg-plum", isBook: true },
-  { id: "madrasa", label: "মাদ্রাসা", hint: "দাখিল ও আলিম", color: "bg-teal", isBook: true },
+  { id: "primary", label: "প্রাথমিক", hint: "১ম–৫ম শ্রেণির গাইড", color: "bg-red", isBook: true },
+  { id: "junior", label: "৬ষ্ঠ–৮ম", hint: "৬ষ্ঠ–৮ম শ্রেণির গাইড", color: "bg-teal", isBook: true },
+  { id: "ssc", label: "SSC", hint: "৯ম–১০ম শ্রেণির গাইড", color: "bg-[#c7820c]", isBook: true },
+  { id: "hsc", label: "HSC", hint: "গাইড, বাংলা ও ইংরেজি বই", color: "bg-plum", isBook: true },
+  { id: "madrasa", label: "মাদ্রাসা", hint: "দাখিল ও আলিমের গাইড", color: "bg-teal", isBook: true },
   { id: "honours", label: "অনার্স", hint: "জাতীয় বিশ্ববিদ্যালয়", color: "bg-plum", isBook: true },
   { id: "degree", label: "ডিগ্রি", hint: "পাস কোর্স", color: "bg-[#c7820c]", isBook: true },
+  { id: "test", label: "টেস্ট পেপার", hint: "SSC ও HSC টেস্ট পেপার", color: "bg-red", isBook: true },
   { id: "islamic", label: "কুরআন ও ইসলামি", hint: "কুরআন, কায়দা, ইসলামি বই", color: "bg-[#2a1a14]", isBook: true },
-  { id: "guide", label: "গাইড", hint: "নোট ও টেস্ট পেপার", color: "bg-red", isBook: true },
   { id: "stationery", label: "খাতা-কলম", hint: "স্টেশনারি", color: "bg-teal", isBook: false },
 ];
 

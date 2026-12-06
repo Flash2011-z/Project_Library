@@ -19,7 +19,7 @@ const galada = Galada({
 
 export const metadata: Metadata = {
   title: { default: `${shop.name} | ${shop.nameEn}`, template: `%s | ${shop.name}` },
-  description: `${shop.area}-এর বইয়ের দোকান। স্কুল-মাদ্রাসার পাঠ্যবই, অনার্স-ডিগ্রির বই, কুরআন শরীফ, গাইড আর খাতা-কলম।`,
+  description: `${shop.area}-এর বইয়ের দোকান। স্কুল-মাদ্রাসার সব শ্রেণির গাইড, টেস্ট পেপার, HSC বাংলা-ইংরেজি বই, অনার্স-ডিগ্রির বই, কুরআন শরীফ আর খাতা-কলম।`,
 };
 
 export const viewport: Viewport = {
