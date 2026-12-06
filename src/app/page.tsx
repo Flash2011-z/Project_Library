@@ -1,15 +1,31 @@
 import Link from "next/link";
 import { BookCover } from "@/components/BookCover";
-import { ArrowIcon, BookIcon, ChatIcon, PenIcon } from "@/components/icons";
+import { ArrowIcon, CapIcon, ChatIcon, MoonIcon, PaperIcon, PenIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StitchBand } from "@/components/StitchBand";
 import { StockPill } from "@/components/StockPill";
 import { WhatsAppBar } from "@/components/WhatsAppBar";
 import { shop, whatsappLink } from "@/config/shop";
-import { getBooks, getNewBooks, levels, subtitle } from "@/lib/catalog";
+import { getBooks, getNewBooks, subtitle, type LevelId } from "@/lib/catalog";
 
 const listMessage = "আসসালামু আলাইকুম। গাইড ও বইয়ের তালিকা পাঠাচ্ছি। সব মিলিয়ে কত পড়বে জানাবেন?";
+
+const classTiles: { id: LevelId; big: string; label: string; bg: string; fg: string }[] = [
+  { id: "primary", big: "১–৫", label: "প্রাথমিক", bg: "bg-blush", fg: "text-red-ink" },
+  { id: "junior", big: "৬–৮", label: "নিম্ন মাধ্যমিক", bg: "bg-mint", fg: "text-teal-ink" },
+  { id: "ssc", big: "৯–১০", label: "SSC", bg: "bg-sand", fg: "text-marigold-deep" },
+  { id: "hsc", big: "১১–১২", label: "HSC", bg: "bg-lilac", fg: "text-plum-ink" },
+  { id: "madrasa", big: "দাখিল", label: "মাদ্রাসা, আলিম", bg: "bg-mint", fg: "text-teal-ink" },
+  { id: "honours", big: "অনার্স", label: "জাতীয় বিশ্ববিদ্যালয়", bg: "bg-blush", fg: "text-red-ink" },
+];
+
+const moreTiles: { id: LevelId; label: string; Icon: typeof PenIcon; fg: string }[] = [
+  { id: "degree", label: "ডিগ্রি", Icon: CapIcon, fg: "text-plum-ink" },
+  { id: "test", label: "টেস্ট পেপার", Icon: PaperIcon, fg: "text-red-ink" },
+  { id: "islamic", label: "কুরআন ও ইসলামি", Icon: MoonIcon, fg: "text-teal-ink" },
+  { id: "stationery", label: "খাতা-কলম", Icon: PenIcon, fg: "text-marigold-deep" },
+];
 
 export default async function Home() {
   const newBooks = await getNewBooks();
@@ -53,21 +69,28 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Browse by class */}
+        {/* Which class? Big class numbers first, then the other sections. */}
         <section className="rise rise-2" aria-labelledby="by-class">
-          <h2 id="by-class" className="mb-3 text-xl font-bold">কী খুঁজছেন?</h2>
-          <nav className="grid grid-cols-5 gap-2 sm:gap-3">
-            {levels.map((l) => (
+          <h2 id="by-class" className="mb-3 text-2xl font-bold">কোন ক্লাসে পড়ো?</h2>
+          <nav aria-label="শ্রেণি" className="grid grid-cols-3 gap-2.5 sm:grid-cols-6 sm:gap-3">
+            {classTiles.map((t) => (
               <Link
-                key={l.id}
-                href={`/books/?level=${l.id}`}
-                className="flex flex-col items-center gap-1.5 rounded-2xl border-[1.5px] border-line bg-card px-1 py-3 text-center transition-transform hover:-translate-y-0.5"
+                key={t.id}
+                href={`/books/?level=${t.id}`}
+                className={`relative flex h-26 flex-col justify-between overflow-hidden rounded-2xl px-3 py-2.5 transition-transform hover:-translate-y-0.5 active:scale-[0.98] ${t.bg}`}
               >
-                <span aria-hidden="true" className={`flex size-9 items-center justify-center rounded-full text-cream ${l.color}`}>
-                  {l.isBook ? <BookIcon size={18} /> : <PenIcon size={18} />}
-                </span>
-                <span className="text-[13px] font-bold leading-tight sm:text-[15px]">{l.label}</span>
-                <span className="hidden text-xs text-muted sm:block">{l.hint}</span>
+                <span aria-hidden="true" className={`absolute -top-3.5 -right-3.5 size-12 rounded-full border-[1.5px] border-dashed border-current opacity-45 ${t.fg}`} />
+                <span className={`font-display text-[30px] leading-none ${t.fg}`}>{t.big}</span>
+                <span className="text-[13px] font-bold leading-tight">{t.label}</span>
+              </Link>
+            ))}
+          </nav>
+          <h3 className="mt-5 mb-2.5 text-[15px] font-bold text-muted">আরও যা পাবেন</h3>
+          <nav aria-label="অন্যান্য" className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {moreTiles.map(({ id, label, Icon, fg }) => (
+              <Link key={id} href={`/books/?level=${id}`} className="flex h-13 items-center gap-2.5 rounded-2xl border-[1.5px] border-line bg-card px-3 text-[14px] font-bold leading-tight transition-transform hover:-translate-y-0.5">
+                <Icon size={20} className={`shrink-0 ${fg}`} />
+                {label}
               </Link>
             ))}
           </nav>
