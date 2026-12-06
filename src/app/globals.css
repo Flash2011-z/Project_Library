@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* Style C: Bangla-cultural. Red, marigold and teal on warm paper,
+   with kantha-stitch (dashed) details. */
+:root {
+  --paper: #fbf4e6;
+  --card: #ffffff;
+  --wash: #f1e5cf;
+  --ink: #2a1a14;
+  --muted: #6a5244;
+  --line: #ead9bc;
+  --cream: #fff6e5;
+  --red: #a3241b;
+  --red-deep: #8a1e16;
+  --teal: #0e6b66;
+  --teal-deep: #0b5450;
+  --marigold: #e8a317;
+  --marigold-deep: #7a4e00;
+  --plum: #5b3a8c;
+  --mint: #dcefea;
+  --sand: #fbeacb;
+  --blush: #f6dad6;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16100c;
+    --card: #221913;
+    --wash: #2c221a;
+    --ink: #f6ecde;
+    --muted: #cbb9a4;
+    --line: #3d3027;
+    --red-deep: #ffb4a9;
+    --teal-deep: #9fe0d6;
+    --marigold-deep: #ffd27a;
+    --mint: #12332f;
+    --sand: #3a2a0c;
+    --blush: #3d1714;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-wash: var(--wash);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-cream: var(--cream);
+  --color-red: var(--red);
+  --color-red-deep: var(--red-deep);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-marigold: var(--marigold);
+  --color-marigold-deep: var(--marigold-deep);
+  --color-plum: var(--plum);
+  --color-mint: var(--mint);
+  --color-sand: var(--sand);
+  --color-blush: var(--blush);
+  --font-sans: var(--font-hind), system-ui, sans-serif;
+  --font-display: var(--font-galada), var(--font-hind), cursive;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-hind), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Gentle entrance animation; switched off for people who prefer less motion. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-2 { animation-delay: 0.08s; }
+.rise-3 { animation-delay: 0.16s; }
+.rise-4 { animation-delay: 0.24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
