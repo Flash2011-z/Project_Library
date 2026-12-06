@@ -6,7 +6,7 @@ import { ErrorNote, Field, inputClass, Loading, PageHeader, PrimaryButton, Segme
 import { useLoad } from "@/components/manage/useLoad";
 import { StockPill } from "@/components/StockPill";
 import { parseAmount, taka, toBn } from "@/lib/bn";
-import { levels } from "@/lib/catalog";
+import { isBookCategory, levels, subtitle } from "@/lib/catalog";
 import { getStore } from "@/lib/manager/store";
 import type { Book } from "@/lib/manager/types";
 
@@ -20,7 +20,7 @@ const colors: { id: Book["color"]; className: string; label: string }[] = [
 
 const blank = (): Book => ({
   id: "b-" + Date.now().toString(36),
-  title: "", level: "ssc", classLabel: "", subject: "", publisher: "NCTB",
+  title: "", level: "ssc", classLabel: "", subject: "", publisher: "",
   edition: toBn(new Date().getFullYear() + 1), price: null, stock: "in", color: "teal", isNew: true,
 });
 
@@ -39,8 +39,8 @@ export default function BooksPage() {
   return (
     <>
       <PageHeader
-        title="বইয়ের তালিকা"
-        action={<button type="button" onClick={() => setEditing(blank())} className="h-11 rounded-full bg-teal px-4 font-bold text-cream">+ নতুন বই</button>}
+        title="বই ও জিনিস"
+        action={<button type="button" onClick={() => setEditing(blank())} className="h-11 rounded-full bg-teal px-4 font-bold text-cream">+ নতুন</button>}
       />
       <p className="text-sm text-muted">এখানে যা থাকবে, ওয়েবসাইটে ক্রেতারা সেটাই দেখবেন।</p>
       <input type="search" aria-label="বই খুঁজুন" placeholder="বই খুঁজুন" value={query} onChange={(e) => setQuery(e.target.value)} className={inputClass} />
@@ -53,7 +53,7 @@ export default function BooksPage() {
                 <BookCover book={b} size="sm" />
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5 leading-snug">
                   <span className="font-bold">{b.title}</span>
-                  <span className="text-[13px] text-muted">{b.classLabel} · {b.price ? taka(b.price) : "দাম দেওয়া নেই"}</span>
+                  <span className="text-[13px] text-muted">{subtitle(b)} · {b.price ? taka(b.price) : "দাম দেওয়া নেই"}</span>
                   <StockPill stock={b.stock} />
                 </div>
                 <span className="text-sm font-semibold text-teal">বদলান</span>
@@ -74,9 +74,10 @@ function BookForm({ initial, isNew, onClose }: { initial: Book; isNew: boolean; 
   const [error, setError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const set = (patch: Partial<Book>) => setB((x) => ({ ...x, ...patch }));
+  const bookish = isBookCategory(b.level);
 
   async function save() {
-    if (!b.title.trim() || !b.classLabel.trim() || !b.subject.trim()) return setError("বইয়ের নাম, শ্রেণি আর বিষয় লিখুন।");
+    if (!b.title.trim()) return setError("নাম লিখুন।");
     setBusy(true); setError(null);
     try {
       const price = parseAmount(priceText);
@@ -95,18 +96,22 @@ function BookForm({ initial, isNew, onClose }: { initial: Book; isNew: boolean; 
         <p className="text-sm text-cream">ওয়েবসাইটে বইটি এভাবে দেখাবে। নিচ থেকে রং বদলাতে পারেন।</p>
       </div>
 
-      <Field label="বইয়ের নাম"><input value={b.title} onChange={(e) => set({ title: e.target.value })} className={inputClass} /></Field>
-      <Field label="স্তর">
+      <Field label={bookish ? "বইয়ের নাম" : "জিনিসের নাম"}><input value={b.title} onChange={(e) => set({ title: e.target.value })} className={inputClass} /></Field>
+      <Field label="ধরন">
         <select value={b.level} onChange={(e) => set({ level: e.target.value as Book["level"] })} className={inputClass}>
           {levels.map((l) => <option key={l.id} value={l.id}>{l.label} ({l.hint})</option>)}
         </select>
       </Field>
       <div className="grid grid-cols-2 gap-2.5">
-        <Field label="শ্রেণি"><input placeholder="যেমন: ৮ম শ্রেণি" value={b.classLabel} onChange={(e) => set({ classLabel: e.target.value })} className={inputClass} /></Field>
-        <Field label="বিষয়"><input placeholder="যেমন: গণিত" value={b.subject} onChange={(e) => set({ subject: e.target.value })} className={inputClass} /></Field>
-        <Field label="বিভাগ (ইচ্ছা হলে)"><input placeholder="বিজ্ঞান" value={b.group ?? ""} onChange={(e) => set({ group: e.target.value })} className={inputClass} /></Field>
-        <Field label="প্রকাশক"><input value={b.publisher} onChange={(e) => set({ publisher: e.target.value })} className={inputClass} /></Field>
-        <Field label="সংস্করণ"><input value={b.edition} onChange={(e) => set({ edition: e.target.value })} className={inputClass} /></Field>
+        {bookish && <Field label="শ্রেণি"><input placeholder="যেমন: ৮ম শ্রেণি" value={b.classLabel} onChange={(e) => set({ classLabel: e.target.value })} className={inputClass} /></Field>}
+        <Field label={bookish ? "বিষয়" : "কী জিনিস"}><input placeholder={bookish ? "যেমন: গণিত" : "যেমন: খাতা"} value={b.subject} onChange={(e) => set({ subject: e.target.value })} className={inputClass} /></Field>
+        {bookish && (
+          <>
+            <Field label="বিভাগ (ইচ্ছা হলে)"><input placeholder="বিজ্ঞান" value={b.group ?? ""} onChange={(e) => set({ group: e.target.value })} className={inputClass} /></Field>
+            <Field label="প্রকাশক"><input value={b.publisher} onChange={(e) => set({ publisher: e.target.value })} className={inputClass} /></Field>
+            <Field label="সংস্করণ"><input value={b.edition} onChange={(e) => set({ edition: e.target.value })} className={inputClass} /></Field>
+          </>
+        )}
         <Field label="দাম (খালি = মেসেজে জানাবেন)"><input inputMode="numeric" value={priceText} onChange={(e) => setPriceText(e.target.value)} className={inputClass} /></Field>
       </div>
 

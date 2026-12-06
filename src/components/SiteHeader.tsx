@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { shop } from "@/config/shop";
 import { BackIcon, SearchIcon } from "./icons";
+import { ListButton } from "./ListButton";
 
 const roundBtn =
   "flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-teal text-teal transition-colors hover:bg-mint";
@@ -23,6 +24,7 @@ export function SiteHeader({ backHref, title }: { backHref?: string; title?: str
       <Link href="/books/" aria-label="বই খুঁজুন" className={roundBtn}>
         <SearchIcon />
       </Link>
+      <ListButton />
     </header>
   );
 }

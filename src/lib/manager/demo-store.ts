@@ -1,7 +1,7 @@
 import { books as sampleBooks } from "@/data/books";
 import { addDays, monthStartISO, todayISO } from "./dates";
 import { computeSummary } from "./summary";
-import type { Book, Expense, NewSale, SaleBalance, ShopStore, SmsKind } from "./types";
+import type { Book, Expense, NewSale, SaleBalance, ShopStore, SmsKind, SmsStatus } from "./types";
 
 /**
  * Demo mode: everything is kept in this browser (localStorage) with sample data,
@@ -115,6 +115,11 @@ export class DemoStore implements ShopStore {
   }
   async addExpense(e: Omit<Expense, "id">) { const d = load(); d.expenses.unshift({ ...e, id: id() }); save(d); }
   async deleteExpense(expenseId: string) { const d = load(); d.expenses = d.expenses.filter((e) => e.id !== expenseId); save(d); }
+
+  async smsStatus(): Promise<SmsStatus> {
+    return { pending: load().sms.length, failed: 0, sent30d: 0 };
+  }
+  async retryFailedSms() {}
 
   async summary() {
     const d = load();

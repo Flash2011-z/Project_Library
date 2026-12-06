@@ -19,11 +19,11 @@ $$;
 create table books (
   id text primary key,                       -- used in the URL, e.g. 'gonit-8'
   title text not null,
-  level text not null check (level in ('primary','junior','ssc','hsc','guide')),
-  class_label text not null,
-  subject text not null,
+  level text not null,                       -- section id from src/lib/catalog.ts (primary, ssc, madrasa, test, stationery, ...)
+  class_label text not null default '',
+  subject text not null default '',
   grp text,                                  -- বিজ্ঞান / মানবিক / ব্যবসায় শিক্ষা
-  publisher text not null default 'NCTB',
+  publisher text not null default '',
   edition text not null default '',
   price integer check (price >= 0),          -- null = "message for price"
   stock text not null default 'in' check (stock in ('in','low','out')),
@@ -175,3 +175,36 @@ begin
   return v_sale;
 end;
 $$;
+
+-- ───────────── "Tell me when it's back" ─────────────
+-- Customers leave a phone number on an out-of-stock book. When the shop marks
+-- the book in stock again, a reminder SMS is queued for each of them.
+create table stock_alerts (
+  id uuid primary key default gen_random_uuid(),
+  book_id text not null references books on delete cascade,
+  phone text not null check (phone ~ '^01[3-9][0-9]{8}$'),
+  created_at timestamptz not null default now(),
+  notified_at timestamptz,
+  unique (book_id, phone)
+);
+alter table stock_alerts enable row level security;
+-- Anyone may leave their number; only staff can read the list.
+create policy "anyone can ask" on stock_alerts for insert to anon, authenticated with check (notified_at is null);
+create policy "staff reads" on stock_alerts for select using (is_staff());
+create policy "staff updates" on stock_alerts for update using (is_staff());
+
+create or replace function queue_back_in_stock() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if old.stock = 'out' and new.stock <> 'out' then
+    insert into sms_queue (phone, body, kind)
+    select a.phone, 'ইসলামিয়া লাইব্রেরি: "' || new.title || '" এসেছে। দরকার হলে আজই নিয়ে যান।', 'reminder'
+    from stock_alerts a where a.book_id = new.id and a.notified_at is null;
+    update stock_alerts set notified_at = now() where book_id = new.id and notified_at is null;
+  end if;
+  return new;
+end;
+$$;
+
+create trigger books_back_in_stock after update of stock on books
+for each row execute function queue_back_in_stock();

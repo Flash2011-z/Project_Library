@@ -2,15 +2,10 @@
 
 import { useMemo, useState } from "react";
 import { ErrorNote, Field, inputClass, PageHeader, PrimaryButton, Segmented } from "@/components/manage/ui";
-import { useLoad } from "@/components/manage/useLoad";
-import { parseAmount, taka, toBn } from "@/lib/bn";
-import { normalizePhone, receiptSms } from "@/lib/manager/baki";
+import { parseAmount, taka } from "@/lib/bn";
+import { normalizePhone, receiptSms, smsParts } from "@/lib/manager/baki";
 import { addDays, todayISO } from "@/lib/manager/dates";
 import { getStore } from "@/lib/manager/store";
-import type { SaleItemInput } from "@/lib/manager/types";
-
-type Line = SaleItemInput & { key: number };
-let nextKey = 1;
 
 const reminders = [
   { id: "0", label: "সেদিনই" },
@@ -20,10 +15,9 @@ const reminders = [
 
 export default function NewSalePage() {
   const store = getStore();
-  const { data: books } = useLoad(() => store.listBooks());
-
-  const [lines, setLines] = useState<Line[]>([]);
-  const [pick, setPick] = useState("");
+  const [amountText, setAmountText] = useState("");
+  const [details, setDetails] = useState("");
+  const [showDetails, setShowDetails] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [mode, setMode] = useState<"cash" | "baki">("cash");
@@ -35,30 +29,15 @@ export default function NewSalePage() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
 
-  const total = lines.reduce((n, l) => n + l.qty * l.unitPrice, 0);
+  const total = parseAmount(amountText);
   const paidNow = mode === "cash" ? total : Math.min(parseAmount(paidNowText), total);
   const due = total - paidNow;
   const validPhone = normalizePhone(phone);
   const sms = useMemo(() => receiptSms(name, total, due, due > 0 ? dueDate : null), [name, total, due, dueDate]);
 
-  const suggestions = useMemo(() => {
-    const q = pick.trim();
-    if (!q || !books) return [];
-    return books.filter((b) => `${b.title} ${b.classLabel} ${b.subject}`.includes(q)).slice(0, 5);
-  }, [pick, books]);
-
-  function addLine(item: Omit<SaleItemInput, "qty">) {
-    setLines((ls) => [...ls, { ...item, qty: 1, key: nextKey++ }]);
-    setPick("");
-  }
-  function update(key: number, patch: Partial<Line>) {
-    setLines((ls) => ls.map((l) => (l.key === key ? { ...l, ...patch } : l)));
-  }
-
   async function save() {
     setError(null);
-    if (lines.length === 0) return setError("অন্তত একটি বই যোগ করুন।");
-    if (lines.some((l) => !l.name.trim())) return setError("প্রতিটি লাইনে বইয়ের নাম লিখুন।");
+    if (total <= 0) return setError("মোট দাম লিখুন।");
     if (due > 0 && !name.trim()) return setError("বাকিতে দিলে ক্রেতার নাম লিখুন।");
     if (due > 0 && !validPhone) return setError("বাকিতে দিলে সঠিক মোবাইল নম্বর লিখুন, যাতে মনে করিয়ে SMS পাঠানো যায়।");
     if (phone.trim() && !validPhone) return setError("মোবাইল নম্বরটি ঠিক নেই। ১১ সংখ্যার নম্বর লিখুন।");
@@ -67,14 +46,15 @@ export default function NewSalePage() {
       await store.recordSale({
         customerName: name.trim(),
         customerPhone: validPhone ?? "",
-        items: lines.map(({ bookId, name: n, qty, unitPrice }) => ({ bookId, name: n.trim(), qty, unitPrice })),
+        // The cash memo is just a total; what was bought is an optional note.
+        items: [{ bookId: null, name: details.trim() || "বই", qty: 1, unitPrice: total }],
         paidNow,
         dueDate: due > 0 ? dueDate : null,
         remindAfterDays: Number(remind),
         smsBody: validPhone && sendSms ? sms : null,
       });
       setDone(due > 0 ? `${taka(total)} বিক্রি সেভ হয়েছে, বাকি ${taka(due)}।` : `${taka(total)} বিক্রি সেভ হয়েছে।`);
-      setLines([]); setName(""); setPhone(""); setMode("cash"); setPaidNowText("");
+      setAmountText(""); setDetails(""); setShowDetails(false); setName(""); setPhone(""); setMode("cash"); setPaidNowText("");
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -99,78 +79,38 @@ export default function NewSalePage() {
     <>
       <PageHeader title="নতুন বিক্রি" />
 
-      <section aria-label="বইয়ের তালিকা" className="flex flex-col gap-2 rounded-2xl border-[1.5px] border-line bg-card p-3">
-        {lines.map((l) => (
-          <div key={l.key} className="flex flex-col gap-2 border-b border-dashed border-line pb-2">
-            <div className="flex items-center gap-2">
-              <input aria-label="বইয়ের নাম" value={l.name} onChange={(e) => update(l.key, { name: e.target.value })} className={`${inputClass} h-11 flex-1`} />
-              <button type="button" aria-label="সরিয়ে দিন" onClick={() => setLines((ls) => ls.filter((x) => x.key !== l.key))} className="size-11 shrink-0 rounded-full text-xl text-muted">×</button>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="flex items-center rounded-xl bg-wash">
-                <button type="button" aria-label="কমান" onClick={() => update(l.key, { qty: Math.max(1, l.qty - 1) })} className="size-11 text-xl font-bold">−</button>
-                <span className="w-8 text-center font-bold" aria-label="সংখ্যা">{toBn(l.qty)}</span>
-                <button type="button" aria-label="বাড়ান" onClick={() => update(l.key, { qty: l.qty + 1 })} className="size-11 text-xl font-bold">+</button>
-              </div>
-              <span className="text-muted">×</span>
-              <input
-                aria-label="দাম (প্রতিটি)"
-                inputMode="numeric"
-                placeholder="দাম"
-                value={l.unitPrice ? toBn(l.unitPrice) : ""}
-                onChange={(e) => update(l.key, { unitPrice: parseAmount(e.target.value) })}
-                className={`${inputClass} h-11 w-24`}
-              />
-              <span className="ml-auto font-bold">{taka(l.qty * l.unitPrice)}</span>
-            </div>
-          </div>
-        ))}
-
-        <div className="relative">
-          <input
-            aria-label="বই যোগ করুন"
-            placeholder="+ বইয়ের নাম লিখে যোগ করুন"
-            value={pick}
-            onChange={(e) => setPick(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && pick.trim()) { e.preventDefault(); addLine({ bookId: null, name: pick.trim(), unitPrice: 0 }); }
-            }}
-            className={`${inputClass} border-dashed border-teal`}
-          />
-          {pick.trim() && (
-            <ul className="mt-1.5 flex flex-col overflow-hidden rounded-xl border-[1.5px] border-line">
-              {suggestions.map((b) => (
-                <li key={b.id}>
-                  <button type="button" onClick={() => addLine({ bookId: b.id, name: `${b.title} (${b.classLabel})`, unitPrice: b.price ?? 0 })}
-                    className="flex w-full items-center justify-between gap-2 bg-card px-3 py-2.5 text-left hover:bg-wash">
-                    <span>{b.title} <span className="text-sm text-muted">· {b.classLabel}</span></span>
-                    {b.price ? <span className="text-sm font-semibold">{taka(b.price)}</span> : null}
-                  </button>
-                </li>
-              ))}
-              <li>
-                <button type="button" onClick={() => addLine({ bookId: null, name: pick.trim(), unitPrice: 0 })} className="w-full bg-wash px-3 py-2.5 text-left font-semibold text-teal">
-                  “{pick.trim()}” যোগ করুন
-                </button>
-              </li>
-            </ul>
-          )}
-        </div>
-
-        <div className="flex items-baseline justify-between border-t-[1.5px] border-ink pt-2">
-          <span className="font-bold">মোট</span>
-          <span className="text-2xl font-bold">{taka(total)}</span>
-        </div>
-      </section>
-
       <div className="grid grid-cols-2 gap-2.5">
-        <Field label="ক্রেতার মোবাইল">
-          <input inputMode="tel" autoComplete="off" placeholder="01XXXXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} />
-        </Field>
-        <Field label="নাম">
+        <Field label="ক্রেতার নাম">
           <input autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
         </Field>
+        <Field label="মোবাইল নম্বর">
+          <input inputMode="tel" autoComplete="off" placeholder="01XXXXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} />
+        </Field>
       </div>
+
+      <label className="flex flex-col gap-1 rounded-2xl border-[1.5px] border-line bg-card p-3.5 text-[13px] font-semibold text-muted">
+        মোট দাম
+        <div className="flex items-center gap-2">
+          <span className="text-3xl font-bold text-ink">৳</span>
+          <input
+            inputMode="numeric"
+            placeholder="০"
+            value={amountText}
+            onChange={(e) => setAmountText(e.target.value)}
+            className="h-14 w-full bg-transparent text-4xl font-bold text-ink outline-none placeholder:text-muted/40"
+          />
+        </div>
+      </label>
+
+      {showDetails ? (
+        <Field label="কী কী নিলেন (ইচ্ছা হলে)">
+          <input placeholder="যেমন: ৮ম শ্রেণির বই সেট" value={details} onChange={(e) => setDetails(e.target.value)} className={inputClass} autoFocus />
+        </Field>
+      ) : (
+        <button type="button" onClick={() => setShowDetails(true)} className="self-start text-[15px] font-semibold text-teal">
+          + কী কী নিলেন লিখুন (ইচ্ছা হলে)
+        </button>
+      )}
 
       <Segmented label="পরিশোধ" value={mode} onChange={setMode} options={[{ id: "cash", label: "নগদ" }, { id: "baki", label: "বাকি" }]} />
 
@@ -196,7 +136,7 @@ export default function NewSalePage() {
         <section className="flex flex-col gap-1.5">
           <label className="flex items-center gap-2.5 text-[15px] font-semibold">
             <input type="checkbox" checked={sendSms} onChange={(e) => setSendSms(e.target.checked)} className="size-5 accent-[var(--teal)]" />
-            ক্রেতাকে SMS পাঠান
+            ক্রেতাকে SMS পাঠান <span className="font-normal text-muted">({smsParts(sms) === 1 ? "১টি SMS" : `${smsParts(sms)}টি SMS`})</span>
           </label>
           {sendSms && <p className="rounded-2xl bg-mint px-4 py-2.5 text-sm leading-relaxed text-teal-deep">{sms}</p>}
         </section>

@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AddToList } from "@/components/AddToList";
 import { BookCover } from "@/components/BookCover";
+import { ListButton } from "@/components/ListButton";
 import { BackIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StockPill } from "@/components/StockPill";
 import { WhatsAppBar } from "@/components/WhatsAppBar";
 import { shop, whatsappLink } from "@/config/shop";
 import { taka } from "@/lib/bn";
-import { askMessage, getBook, getBooks, getRelated } from "@/lib/catalog";
+import { askMessage, getBook, getBooks, getRelated, levelLabel, subtitle } from "@/lib/catalog";
 
 export const dynamicParams = false;
 
@@ -18,7 +20,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/books/[id]">): Promise<Metadata> {
   const book = await getBook((await params).id);
-  return book ? { title: `${book.title}, ${book.classLabel}` } : {};
+  return book ? { title: book.classLabel ? `${book.title}, ${book.classLabel}` : book.title } : {};
 }
 
 export default async function BookPage({ params }: PageProps<"/books/[id]">) {
@@ -28,21 +30,23 @@ export default async function BookPage({ params }: PageProps<"/books/[id]">) {
   const related = await getRelated(book);
   const message = askMessage(book);
   const facts = [
+    { k: "ধরন", v: levelLabel(book.level) },
     { k: "শ্রেণি", v: book.classLabel },
-    { k: book.group ? "বিভাগ" : "বিষয়", v: book.group ?? book.subject },
+    { k: book.group ? "বিভাগ" : "বিষয়", v: book.group || book.subject },
     { k: "প্রকাশক", v: book.publisher },
     { k: "সংস্করণ", v: book.edition },
-  ];
+  ].filter((f) => f.v);
 
   return (
     <>
       <div className="bg-red text-cream">
         <div className="mx-auto max-w-5xl px-5 pt-4 pb-7">
-          <header className="flex items-center justify-between">
+          <header className="flex items-center justify-between gap-3">
             <Link href="/books/" aria-label="ফিরে যান" className="flex size-11 items-center justify-center rounded-full bg-cream/15 transition-colors hover:bg-cream/25">
               <BackIcon />
             </Link>
             <Link href="/" className="font-display text-[22px] text-[#ffd68c]">{shop.name}</Link>
+            <ListButton />
           </header>
           <div className="rise mt-4 flex items-end gap-5">
             <BookCover book={book} size="lg" />
@@ -50,7 +54,7 @@ export default async function BookPage({ params }: PageProps<"/books/[id]">) {
               <StockPill stock={book.stock} />
               <h1 className="text-[26px] font-bold leading-tight md:text-4xl">{book.title}</h1>
               <p className="text-[15px] text-[#ffe3b3]">
-                {book.classLabel} · {book.edition} শিক্ষাবর্ষ
+                {subtitle(book)}
               </p>
               {book.price ? (
                 <p className="text-[22px] font-bold">{taka(book.price)}</p>
@@ -63,7 +67,11 @@ export default async function BookPage({ params }: PageProps<"/books/[id]">) {
       </div>
 
       <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-5 pt-5 md:grid md:grid-cols-2 md:gap-8">
-        <dl className="rise rise-2 grid grid-cols-2 gap-2 self-start">
+        <div className="rise flex flex-col gap-4 self-start">
+        <div className="w-full max-w-sm">
+          <AddToList book={book} detail={subtitle(book)} size="large" />
+        </div>
+        <dl className="grid grid-cols-2 gap-2">
           {facts.map((f) => (
             <div key={f.k} className="rounded-xl border-[1.5px] border-line bg-card px-3 py-2.5">
               <dt className="text-xs text-muted">{f.k}</dt>
@@ -71,6 +79,7 @@ export default async function BookPage({ params }: PageProps<"/books/[id]">) {
             </div>
           ))}
         </dl>
+        </div>
 
         <div className="rise rise-3 flex flex-col gap-6">
           {related.length > 0 && (
@@ -82,7 +91,7 @@ export default async function BookPage({ params }: PageProps<"/books/[id]">) {
                     <BookCover book={r} size="sm" />
                     <span className="text-sm font-semibold leading-snug">
                       {r.title}
-                      <span className="block text-xs font-normal text-muted">{r.classLabel}</span>
+                      <span className="block text-xs font-normal text-muted">{subtitle(r)}</span>
                     </span>
                   </Link>
                 ))}

@@ -1,16 +1,15 @@
 import Link from "next/link";
 import { BookCover } from "@/components/BookCover";
-import { ArrowIcon, BookIcon, ChatIcon } from "@/components/icons";
+import { ArrowIcon, BookIcon, ChatIcon, PenIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StitchBand } from "@/components/StitchBand";
 import { StockPill } from "@/components/StockPill";
 import { WhatsAppBar } from "@/components/WhatsAppBar";
 import { shop, whatsappLink } from "@/config/shop";
-import { getBooks, getNewBooks, levels } from "@/lib/catalog";
+import { getBooks, getNewBooks, levels, subtitle } from "@/lib/catalog";
 
-const levelColors = ["bg-red", "bg-teal", "bg-[#c7820c]", "bg-plum", "bg-[#2a1a14]"];
-const listMessage = "আসসালামু আলাইকুম। আমার সন্তানের স্কুলের বইয়ের তালিকা পাঠাচ্ছি। পুরো সেট কত পড়বে জানাবেন?";
+const listMessage = "আসসালামু আলাইকুম। গাইড ও বইয়ের তালিকা পাঠাচ্ছি। সব মিলিয়ে কত পড়বে জানাবেন?";
 
 export default async function Home() {
   const newBooks = await getNewBooks();
@@ -28,12 +27,12 @@ export default async function Home() {
           <div className="relative flex flex-col gap-3">
             <p className="text-sm font-semibold text-[#ffd68c]">{shop.area}, বাগেরহাট</p>
             <h1 className="font-display text-[40px] leading-[1.15] md:text-6xl">
-              প্রথম শ্রেণি থেকে
+              সব শ্রেণির গাইড,
               <br />
-              HSC, সব পাঠ্যবই
+              এক দোকানে
             </h1>
             <p className="max-w-md text-[15px] leading-relaxed md:text-lg">
-              NCTB-র সব বই, গাইড আর খাতা-কলম। স্কুলের বইয়ের তালিকার ছবি WhatsApp-এ পাঠান, পুরো সেট রেডি করে রাখব।
+              প্রথম শ্রেণি থেকে অনার্স, স্কুল ও মাদ্রাসার গাইড, টেস্ট পেপার, HSC-র বাংলা-ইংরেজি বই, অনার্স-ডিগ্রির বই, কুরআন শরীফ আর খাতা-কলম। তালিকার ছবি WhatsApp-এ পাঠান, সব রেডি করে রাখব।
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
               <Link href="/books/" className="flex h-12 items-center gap-2 rounded-xl bg-cream px-5 font-bold text-red transition-transform hover:-translate-y-0.5">
@@ -56,16 +55,16 @@ export default async function Home() {
 
         {/* Browse by class */}
         <section className="rise rise-2" aria-labelledby="by-class">
-          <h2 id="by-class" className="mb-3 text-xl font-bold">শ্রেণি অনুযায়ী খুঁজুন</h2>
+          <h2 id="by-class" className="mb-3 text-xl font-bold">কী খুঁজছেন?</h2>
           <nav className="grid grid-cols-5 gap-2 sm:gap-3">
-            {levels.map((l, i) => (
+            {levels.map((l) => (
               <Link
                 key={l.id}
                 href={`/books/?level=${l.id}`}
                 className="flex flex-col items-center gap-1.5 rounded-2xl border-[1.5px] border-line bg-card px-1 py-3 text-center transition-transform hover:-translate-y-0.5"
               >
-                <span aria-hidden="true" className={`flex size-9 items-center justify-center rounded-full text-cream ${levelColors[i]}`}>
-                  <BookIcon size={18} />
+                <span aria-hidden="true" className={`flex size-9 items-center justify-center rounded-full text-cream ${l.color}`}>
+                  {l.isBook ? <BookIcon size={18} /> : <PenIcon size={18} />}
                 </span>
                 <span className="text-[13px] font-bold leading-tight sm:text-[15px]">{l.label}</span>
                 <span className="hidden text-xs text-muted sm:block">{l.hint}</span>
@@ -78,7 +77,7 @@ export default async function Home() {
         <section className="rise rise-3 rounded-3xl border-2 border-dashed border-teal bg-card p-6" aria-labelledby="book-list">
           <h2 id="book-list" className="font-display text-[26px] text-teal">পুরো সেট এক বারে</h2>
           <ol className="mt-4 grid gap-3 sm:grid-cols-3">
-            {["স্কুলের বইয়ের তালিকার ছবি তুলুন", "WhatsApp-এ আমাদের পাঠান", "আমরা সেট রেডি করে দাম জানাব, এসে নিয়ে যান"].map((step, i) => (
+            {["কোন কোন গাইড লাগবে, তালিকার ছবি তুলুন", "WhatsApp-এ আমাদের পাঠান", "আমরা সেট রেডি করে দাম জানাব, এসে নিয়ে যান"].map((step, i) => (
               <li key={step} className="flex items-center gap-3 text-[15px]">
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-marigold font-bold text-ink">
                   {["১", "২", "৩"][i]}
@@ -100,14 +99,14 @@ export default async function Home() {
         {/* New arrivals */}
         <section className="rise rise-4" aria-labelledby="new-books">
           <div className="mb-3 flex items-baseline justify-between">
-            <h2 id="new-books" className="text-xl font-bold">নতুন বছরের বই এসেছে</h2>
+            <h2 id="new-books" className="text-xl font-bold">নতুন বছরের গাইড এসেছে</h2>
             <Link href="/books/" className="text-sm font-semibold text-red">সব দেখুন</Link>
           </div>
           <div className="no-scrollbar -mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0">
             {newBooks.map((b) => (
               <Link key={b.id} href={`/books/${b.id}/`} className="flex w-32 shrink-0 snap-start flex-col gap-2 sm:w-auto">
                 <BookCover book={b} />
-                <span className="text-[13px] text-muted">{b.classLabel}</span>
+                <span className="truncate text-[13px] text-muted">{subtitle(b)}</span>
                 <StockPill stock={b.stock} />
               </Link>
             ))}

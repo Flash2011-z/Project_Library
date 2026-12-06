@@ -1,4 +1,4 @@
-import type { Book } from "@/lib/catalog";
+import { levelLabel, type Book } from "@/lib/catalog";
 
 const colors: Record<Book["color"], string> = {
   teal: "bg-teal",
@@ -22,7 +22,7 @@ export function BookCover({ book, size = "md" }: { book: Book; size?: Size }) {
       <div className="flex h-full flex-col justify-between rounded-[inherit] border-[1.5px] border-dashed border-cream/70 p-2">
         {size !== "sm" && (
           <>
-            <span className="text-[11px] font-semibold text-[#ffd68c]">{book.publisher}</span>
+            <span className="text-[11px] font-semibold text-[#ffd68c]">{book.publisher || levelLabel(book.level)}</span>
             <span className="text-[15px] font-bold leading-tight text-cream">{book.title}</span>
           </>
         )}

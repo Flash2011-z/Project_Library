@@ -2,13 +2,31 @@ import { books, type Book, type LevelId, type Stock } from "@/data/books";
 
 export type { Book, LevelId, Stock };
 
-export const levels: { id: LevelId; label: string; hint: string }[] = [
-  { id: "primary", label: "প্রাথমিক", hint: "১ম–৫ম শ্রেণি" },
-  { id: "junior", label: "৬ষ্ঠ–৮ম", hint: "নিম্ন মাধ্যমিক" },
-  { id: "ssc", label: "SSC", hint: "৯ম–১০ম শ্রেণি" },
-  { id: "hsc", label: "HSC", hint: "একাদশ–দ্বাদশ" },
-  { id: "guide", label: "গাইড", hint: "নোট ও টেস্ট পেপার" },
+/**
+ * The shop's sections, in the order customers see them.
+ * `isBook: false` marks non-book items (no class, publisher or edition).
+ */
+export const levels: { id: LevelId; label: string; hint: string; color: string; isBook: boolean }[] = [
+  { id: "primary", label: "প্রাথমিক", hint: "১ম–৫ম শ্রেণির গাইড", color: "bg-red", isBook: true },
+  { id: "junior", label: "৬ষ্ঠ–৮ম", hint: "৬ষ্ঠ–৮ম শ্রেণির গাইড", color: "bg-teal", isBook: true },
+  { id: "ssc", label: "SSC", hint: "৯ম–১০ম শ্রেণির গাইড", color: "bg-[#c7820c]", isBook: true },
+  { id: "hsc", label: "HSC", hint: "গাইড, বাংলা ও ইংরেজি বই", color: "bg-plum", isBook: true },
+  { id: "madrasa", label: "মাদ্রাসা", hint: "দাখিল ও আলিমের গাইড", color: "bg-teal", isBook: true },
+  { id: "honours", label: "অনার্স", hint: "জাতীয় বিশ্ববিদ্যালয়", color: "bg-plum", isBook: true },
+  { id: "degree", label: "ডিগ্রি", hint: "পাস কোর্স", color: "bg-[#c7820c]", isBook: true },
+  { id: "test", label: "টেস্ট পেপার", hint: "SSC ও HSC টেস্ট পেপার", color: "bg-red", isBook: true },
+  { id: "islamic", label: "কুরআন ও ইসলামি", hint: "কুরআন, কায়দা, ইসলামি বই", color: "bg-[#2a1a14]", isBook: true },
+  { id: "stationery", label: "খাতা-কলম", hint: "স্টেশনারি", color: "bg-teal", isBook: false },
 ];
+
+export function isBookCategory(id: LevelId): boolean {
+  return levels.find((l) => l.id === id)?.isBook ?? true;
+}
+
+/** "৮ম শ্রেণি · বিজ্ঞান", or whatever parts exist. */
+export function subtitle(book: Book): string {
+  return [book.classLabel, book.group || book.subject].filter(Boolean).join(" · ") || levelLabel(book.level);
+}
 
 export const stockInfo: Record<Stock, { label: string; className: string }> = {
   in: { label: "স্টকে আছে", className: "bg-mint text-teal-deep" },
@@ -66,5 +84,8 @@ export function levelLabel(id: LevelId): string {
 }
 
 export function askMessage(book: Book): string {
-  return `আসসালামু আলাইকুম। "${book.title}, ${book.classLabel}" বইটি কি আছে? দাম কত?`;
+  const name = book.classLabel ? `${book.title}, ${book.classLabel}` : book.title;
+  return isBookCategory(book.level)
+    ? `আসসালামু আলাইকুম। "${name}" বইটি কি আছে? দাম কত?`
+    : `আসসালামু আলাইকুম। "${name}" কি আছে? দাম কত?`;
 }

@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { monthStartISO } from "./dates";
 import { computeSummary } from "./summary";
-import type { Book, Expense, NewSale, SaleBalance, ShopStore, SmsKind } from "./types";
+import type { Book, Expense, NewSale, SaleBalance, ShopStore, SmsKind, SmsStatus } from "./types";
 
 type BookRow = {
   id: string; title: string; level: Book["level"]; class_label: string; subject: string; grp: string | null;
@@ -57,6 +57,22 @@ export class SupabaseStore implements ShopStore {
       p_remind_after_days: s.remindAfterDays,
       p_sms_body: s.smsBody,
     }));
+    this.sendNow();
+  }
+
+  /** Asks the send-sms function to send what is queued now instead of waiting for the next cron run. */
+  private sendNow() {
+    this.db.functions.invoke("send-sms").catch(() => { /* cron will send it */ });
+  }
+
+  async smsStatus(): Promise<SmsStatus> {
+    const r = check(await this.db.from("sms_status").select("*").single()) as { pending: number; failed: number; sent_30d: number };
+    return { pending: r.pending, failed: r.failed, sent30d: r.sent_30d };
+  }
+
+  async retryFailedSms() {
+    check(await this.db.from("sms_queue").update({ status: "pending", error: null }).eq("status", "failed"));
+    this.sendNow();
   }
 
   async listOpenBaki(): Promise<SaleBalance[]> {
@@ -90,6 +106,7 @@ export class SupabaseStore implements ShopStore {
     if (saleId && kind === "reminder") {
       check(await this.db.from("sales").update({ last_reminded_at: new Date().toISOString() }).eq("id", saleId));
     }
+    this.sendNow();
   }
 
   async listExpenses(fromDate: string): Promise<Expense[]> {
