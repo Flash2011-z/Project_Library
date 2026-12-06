@@ -14,6 +14,9 @@
   --red-deep: #8a1e16;
   --teal: #0e6b66;
   --teal-deep: #0b5450;
+  /* Text and outline tones: same as red/teal in light, lifted in dark so they stay readable. */
+  --red-ink: #a3241b;
+  --teal-ink: #0e6b66;
   --marigold: #e8a317;
   --marigold-deep: #7a4e00;
   --plum: #5b3a8c;
@@ -33,6 +36,8 @@
     --line: #3d3027;
     --red-deep: #ffb4a9;
     --teal-deep: #9fe0d6;
+    --red-ink: #f47a6b;
+    --teal-ink: #4dbdb1;
     --marigold-deep: #ffd27a;
     --mint: #12332f;
     --sand: #3a2a0c;
@@ -53,6 +58,8 @@
   --color-red-deep: var(--red-deep);
   --color-teal: var(--teal);
   --color-teal-deep: var(--teal-deep);
+  --color-red-ink: var(--red-ink);
+  --color-teal-ink: var(--teal-ink);
   --color-marigold: var(--marigold);
   --color-marigold-deep: var(--marigold-deep);
   --color-plum: var(--plum);

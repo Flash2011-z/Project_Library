@@ -47,8 +47,8 @@ export function CatalogView({ books, initialLevel }: { books: Book[]; initialLev
 
   return (
     <div className="flex flex-col gap-4">
-      <label className="flex h-13 items-center gap-3 rounded-2xl border-2 border-dashed border-teal bg-card px-4 focus-within:border-solid">
-        <SearchIcon className="shrink-0 text-teal" />
+      <label className="flex h-13 items-center gap-3 rounded-2xl border-2 border-dashed border-teal-ink bg-card px-4 focus-within:border-solid">
+        <SearchIcon className="shrink-0 text-teal-ink" />
         <span className="sr-only">বই খুঁজুন</span>
         <input
           type="search"

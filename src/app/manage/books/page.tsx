@@ -58,7 +58,7 @@ export default function BooksPage() {
                   <span className="text-[13px] text-muted">{subtitle(b)} · {b.price ? taka(b.price) : "দাম দেওয়া নেই"}</span>
                   <StockPill stock={b.stock} />
                 </div>
-                <span className="text-sm font-semibold text-teal">বদলান</span>
+                <span className="text-sm font-semibold text-teal-ink">বদলান</span>
               </button>
             </li>
           ))}
@@ -173,7 +173,7 @@ function BookForm({ initial, isNew, onClose }: { initial: Book; isNew: boolean; 
         confirmDelete ? (
           <button type="button" onClick={() => store.deleteBook(b.id).then(onClose)} className="h-12 rounded-2xl bg-red font-bold text-cream">হ্যাঁ, বইটি মুছে ফেলুন</button>
         ) : (
-          <button type="button" onClick={() => setConfirmDelete(true)} className="h-12 font-semibold text-red">বইটি তালিকা থেকে মুছুন</button>
+          <button type="button" onClick={() => setConfirmDelete(true)} className="h-12 font-semibold text-red-ink">বইটি তালিকা থেকে মুছুন</button>
         )
       )}
     </>

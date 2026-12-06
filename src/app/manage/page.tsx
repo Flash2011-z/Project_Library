@@ -20,7 +20,7 @@ export default function Overview() {
     <>
       <header className="flex items-start justify-between">
         <div>
-          <h1 className="font-display text-[28px] leading-tight text-red">দোকানের হিসাব</h1>
+          <h1 className="font-display text-[28px] leading-tight text-red-ink">দোকানের হিসাব</h1>
           <p className="text-sm text-muted">{bnLongToday()}</p>
         </div>
         <button type="button" onClick={() => store.signOut().then(() => location.reload())} className="h-11 rounded-full border-[1.5px] border-line px-4 text-sm font-semibold text-muted">
@@ -63,13 +63,13 @@ export default function Overview() {
             </div>
             <div className="mt-1 flex justify-between text-[15px]">
               <span className="text-muted">বিক্রি থেকে খরচ বাদে</span>
-              <span className="font-bold text-teal">{taka(data.summary.monthSales - data.summary.monthExpenses)}</span>
+              <span className="font-bold text-teal-ink">{taka(data.summary.monthSales - data.summary.monthExpenses)}</span>
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-2.5">
             {[
-              { href: "/manage/sale/", label: "নতুন বিক্রি", sym: "+", c: "bg-teal", b: "border-teal" },
+              { href: "/manage/sale/", label: "নতুন বিক্রি", sym: "+", c: "bg-teal", b: "border-teal-ink" },
               { href: "/manage/expenses/#new", label: "খরচ লিখুন", sym: "−", c: "bg-[#c7820c]", b: "border-[#c7820c]" },
               { href: "/manage/baki/", label: "বাকির খাতা", sym: "৳", c: "bg-red", b: "border-red" },
             ].map((a) => (

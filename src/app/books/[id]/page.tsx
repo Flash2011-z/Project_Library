@@ -35,7 +35,7 @@ export default async function BookPage({ params }: PageProps<"/books/[id]">) {
     { k: book.group ? "বিভাগ" : "বিষয়", v: book.group || book.subject },
     { k: "প্রকাশক", v: book.publisher },
     { k: "সংস্করণ", v: book.edition },
-  ].filter((f) => f.v);
+  ].filter((f) => f.v && !f.v.startsWith("["));
 
   return (
     <>
@@ -68,12 +68,12 @@ export default async function BookPage({ params }: PageProps<"/books/[id]">) {
 
       <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-5 pt-5 md:grid md:grid-cols-2 md:gap-8">
         <div className="rise flex flex-col gap-4 self-start">
-        <div className="w-full max-w-sm">
+        <div className="w-full">
           <AddToList book={book} detail={subtitle(book)} size="large" />
         </div>
         <dl className="grid grid-cols-2 gap-2">
-          {facts.map((f) => (
-            <div key={f.k} className="rounded-xl border-[1.5px] border-line bg-card px-3 py-2.5">
+          {facts.map((f, i) => (
+            <div key={f.k} className={`${i === facts.length - 1 && facts.length % 2 ? "col-span-2" : ""} rounded-xl border-[1.5px] border-line bg-card px-3 py-2.5`}>
               <dt className="text-xs text-muted">{f.k}</dt>
               <dd className="text-[15px] font-semibold">{f.v}</dd>
             </div>

@@ -9,14 +9,14 @@ export function PageHeader({ title, back = "/manage/", action }: { title: string
           <BackIcon />
         </Link>
       )}
-      <h1 className="flex-1 font-display text-[28px] leading-tight text-red">{title}</h1>
+      <h1 className="flex-1 font-display text-[28px] leading-tight text-red-ink">{title}</h1>
       {action}
     </header>
   );
 }
 
 export const inputClass =
-  "h-12 w-full rounded-xl border-[1.5px] border-line bg-card px-3 text-base text-ink outline-none transition-colors placeholder:text-muted/55 focus:border-teal";
+  "h-12 w-full rounded-xl border-[1.5px] border-line bg-card px-3 text-base text-ink outline-none transition-colors placeholder:text-muted/55 focus:border-teal-ink";
 
 export function Field({ label, children, hint }: { label: string; children: React.ReactNode; hint?: string }) {
   return (
@@ -41,7 +41,7 @@ export function Segmented<T extends string>({
             type="button"
             aria-pressed={on}
             onClick={() => onChange(o.id)}
-            className={`h-11 rounded-xl text-[15px] font-bold transition-colors ${on ? "bg-card text-red shadow-sm" : "text-muted"}`}
+            className={`h-11 rounded-xl text-[15px] font-bold transition-colors ${on ? "bg-card text-red-ink shadow-sm" : "text-muted"}`}
           >
             {o.label}
           </button>

@@ -16,7 +16,7 @@ type Filter = "all" | BakiStatus;
 const tone: Record<BakiStatus, { bar: string; pill: string }> = {
   late: { bar: "border-l-red", pill: "bg-blush text-red-deep" },
   today: { bar: "border-l-marigold", pill: "bg-sand text-marigold-deep" },
-  soon: { bar: "border-l-teal", pill: "bg-mint text-teal-deep" },
+  soon: { bar: "border-l-teal-ink", pill: "bg-mint text-teal-deep" },
 };
 
 export default function BakiPage() {
@@ -118,7 +118,7 @@ function BakiRow({ sale, today, onChange }: { sale: SaleBalance; today: string; 
                 type="button"
                 disabled={busy || remindedToday}
                 onClick={() => run(() => store.queueSms(sale.customerPhone!, reminderSms(sale), "reminder", sale.id))}
-                className="h-11 flex-1 rounded-xl border-[1.5px] border-teal font-bold text-teal disabled:border-line disabled:text-muted"
+                className="h-11 flex-1 rounded-xl border-[1.5px] border-teal-ink font-bold text-teal-ink disabled:border-line disabled:text-muted"
               >
                 {remindedToday ? "আজ SMS গেছে ✓" : "মনে করিয়ে SMS"}
               </button>
