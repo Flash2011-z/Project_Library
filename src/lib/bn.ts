@@ -9,3 +9,9 @@ export function toBn(value: number | string): string {
 export function taka(amount: number): string {
   return "৳" + toBn(amount.toLocaleString("en-IN"));
 }
+
+/** Reads a whole number typed with Bangla or Latin digits. Returns 0 if empty. */
+export function parseAmount(input: string): number {
+  const latin = input.replace(/[০-৯]/g, (d) => String(BN_DIGITS.indexOf(d))).replace(/[^\d]/g, "");
+  return latin ? parseInt(latin, 10) : 0;
+}

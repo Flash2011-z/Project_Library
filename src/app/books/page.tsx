@@ -10,8 +10,8 @@ import { CatalogFromUrl, CatalogView } from "./CatalogView";
 
 export const metadata: Metadata = { title: "পাঠ্যবই খুঁজুন" };
 
-export default function BooksPage() {
-  const books = getBooks();
+export default async function BooksPage() {
+  const books = await getBooks();
   return (
     <>
       <StitchBand thin />
