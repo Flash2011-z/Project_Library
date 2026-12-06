@@ -6,14 +6,15 @@ import { useEffect, useState } from "react";
 import { StitchBand } from "@/components/StitchBand";
 import { shop } from "@/config/shop";
 import { getStore } from "@/lib/manager/store";
+import { BookIcon, HomeIcon, LedgerIcon, ReceiptIcon, WalletIcon } from "@/components/icons";
 import { ErrorNote, Field, inputClass, PrimaryButton } from "./ui";
 
 const tabs = [
-  { href: "/manage/", label: "হোম" },
-  { href: "/manage/sale/", label: "বিক্রি" },
-  { href: "/manage/baki/", label: "বাকি" },
-  { href: "/manage/expenses/", label: "খরচ" },
-  { href: "/manage/books/", label: "বই" },
+  { href: "/manage/", label: "হোম", Icon: HomeIcon },
+  { href: "/manage/sale/", label: "বিক্রি", Icon: ReceiptIcon },
+  { href: "/manage/baki/", label: "বাকি", Icon: LedgerIcon },
+  { href: "/manage/expenses/", label: "খরচ", Icon: WalletIcon },
+  { href: "/manage/books/", label: "বই", Icon: BookIcon },
 ];
 
 export function ManagerShell({ children }: { children: React.ReactNode }) {
@@ -42,8 +43,10 @@ export function ManagerShell({ children }: { children: React.ReactNode }) {
             const on = t.href === "/manage/" ? path === "/manage" || path === "/manage/" : path.startsWith(t.href.slice(0, -1));
             return (
               <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined}
-                className={`flex flex-col items-center justify-center gap-1 text-[14px] font-bold ${on ? "text-red" : "text-muted"}`}>
-                <span aria-hidden="true" className={`h-1 w-7 rounded-full ${on ? "bg-red" : "bg-transparent"}`} />
+                className={`flex flex-col items-center justify-center gap-0.5 text-[13px] font-bold ${on ? "text-red-ink" : "text-muted"}`}>
+                <span aria-hidden="true" className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors ${on ? "bg-blush" : ""}`}>
+                  <t.Icon size={22} />
+                </span>
                 {t.label}
               </Link>
             );

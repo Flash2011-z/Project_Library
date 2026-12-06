@@ -4,7 +4,7 @@ import { BackIcon, SearchIcon } from "./icons";
 import { ListButton } from "./ListButton";
 
 const roundBtn =
-  "flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-teal text-teal transition-colors hover:bg-mint";
+  "flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-teal-ink text-teal-ink transition-colors hover:bg-mint";
 
 export function SiteHeader({ backHref, title }: { backHref?: string; title?: string }) {
   return (
@@ -15,9 +15,9 @@ export function SiteHeader({ backHref, title }: { backHref?: string; title?: str
         </Link>
       )}
       {title ? (
-        <h1 className="flex-1 font-display text-[28px] leading-tight text-red">{title}</h1>
+        <h1 className="flex-1 font-display text-[28px] leading-tight text-red-ink">{title}</h1>
       ) : (
-        <Link href="/" className="flex-1 font-display text-[30px] leading-none text-red">
+        <Link href="/" className="flex-1 font-display text-[30px] leading-none text-red-ink">
           {shop.name}
         </Link>
       )}

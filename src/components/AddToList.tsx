@@ -27,7 +27,7 @@ export function AddToList({ book, detail, size = "card" }: { book: Book; detail:
     );
   }
   return (
-    <button type="button" onClick={() => list.add([toListItem(book, detail)])} className={`${base} ${sizes[size]} border-teal bg-card text-teal hover:bg-mint`}>
+    <button type="button" onClick={() => list.add([toListItem(book, detail)])} className={`${base} ${sizes[size]} border-teal-ink bg-card text-teal-ink hover:bg-mint`}>
       <PlusIcon size={16} /> তালিকায় নিন
     </button>
   );
@@ -69,7 +69,7 @@ function NotifyMe({ book, size }: { book: Book; size: Size }) {
       <div className="flex gap-1.5">
         <label className="sr-only" htmlFor={`alert-${book.id}`}>মোবাইল নম্বর</label>
         <input id={`alert-${book.id}`} inputMode="tel" autoFocus placeholder="01XXXXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)}
-          className="h-10 min-w-0 flex-1 rounded-xl border-[1.5px] border-line bg-card px-2.5 text-sm outline-none focus:border-teal" />
+          className="h-10 min-w-0 flex-1 rounded-xl border-[1.5px] border-line bg-card px-2.5 text-sm outline-none focus:border-teal-ink" />
         <button type="submit" disabled={state === "busy"} className="h-10 shrink-0 rounded-xl bg-ink px-3 text-sm font-bold text-paper disabled:opacity-50">জানাবেন</button>
       </div>
       {error && <p role="alert" className="text-xs font-semibold text-red-deep">{error}</p>}

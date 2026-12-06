@@ -17,7 +17,7 @@ export function WhatsAppBar({ href, label }: { href: string; label: string }) {
       <div aria-hidden="true" className="h-28 md:h-0" />
       <div className="fixed inset-x-0 bottom-0 z-20 bg-linear-to-t from-paper via-paper/95 to-paper/0 px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] md:inset-x-auto md:right-8 md:bottom-8 md:bg-none md:p-0">
         {count > 0 ? (
-          <Link href="/list/" className="rise flex h-15 items-center gap-3 rounded-2xl bg-ink pr-2 pl-5 text-paper shadow-[0_12px_30px_rgba(42,26,20,0.3)] md:w-96">
+          <Link href="/list/" className="rise flex h-15 items-center gap-3 rounded-2xl bg-[#2a1a14] pr-2 pl-5 text-[#fbf4e6] shadow-[0_12px_30px_rgba(42,26,20,0.3)] ring-1 ring-white/10 md:w-96">
             <span className="flex flex-1 flex-col leading-tight">
               <span className="text-[13px] opacity-80">আমার তালিকা · {toBn(count)}টি</span>
               <span className="text-lg font-bold">{total > 0 ? taka(total) : "দাম জানতে পাঠান"}</span>

@@ -74,8 +74,8 @@ export default async function Home() {
         </section>
 
         {/* Book list service */}
-        <section className="rise rise-3 rounded-3xl border-2 border-dashed border-teal bg-card p-6" aria-labelledby="book-list">
-          <h2 id="book-list" className="font-display text-[26px] text-teal">পুরো সেট এক বারে</h2>
+        <section className="rise rise-3 rounded-3xl border-2 border-dashed border-teal-ink bg-card p-6" aria-labelledby="book-list">
+          <h2 id="book-list" className="font-display text-[26px] text-teal-ink">পুরো সেট এক বারে</h2>
           <ol className="mt-4 grid gap-3 sm:grid-cols-3">
             {["কোন কোন গাইড লাগবে, তালিকার ছবি তুলুন", "WhatsApp-এ আমাদের পাঠান", "আমরা সেট রেডি করে দাম জানাব, এসে নিয়ে যান"].map((step, i) => (
               <li key={step} className="flex items-center gap-3 text-[15px]">
@@ -100,7 +100,7 @@ export default async function Home() {
         <section className="rise rise-4" aria-labelledby="new-books">
           <div className="mb-3 flex items-baseline justify-between">
             <h2 id="new-books" className="text-xl font-bold">নতুন বছরের গাইড এসেছে</h2>
-            <Link href="/books/" className="text-sm font-semibold text-red">সব দেখুন</Link>
+            <Link href="/books/" className="text-sm font-semibold text-red-ink">সব দেখুন</Link>
           </div>
           <div className="no-scrollbar -mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0">
             {newBooks.map((b) => (

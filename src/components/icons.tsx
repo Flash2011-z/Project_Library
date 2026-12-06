@@ -61,3 +61,15 @@ export const BellIcon = (p: IconProps) => (
 export const CameraIcon = (p: IconProps) => (
   <Svg {...p}><rect x="3" y="6" width="18" height="13" rx="2" /><circle cx="12" cy="12.5" r="3.5" /><path d="M8 6l1.5-2h5L16 6" /></Svg>
 );
+export const HomeIcon = (p: IconProps) => (
+  <Svg {...p}><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" /></Svg>
+);
+export const ReceiptIcon = (p: IconProps) => (
+  <Svg {...p}><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6M9 12h6" /></Svg>
+);
+export const LedgerIcon = (p: IconProps) => (
+  <Svg {...p}><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 3v18M12 8h4M12 12h4" /></Svg>
+);
+export const WalletIcon = (p: IconProps) => (
+  <Svg {...p}><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z" /><path d="M4 7l11-3v3M16 13.5h.01" /></Svg>
+);

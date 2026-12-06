@@ -66,7 +66,7 @@ export default function NewSalePage() {
     return (
       <>
         <PageHeader title="নতুন বিক্রি" />
-        <div className="rise flex flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-teal bg-card p-8 text-center">
+        <div className="rise flex flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-teal-ink bg-card p-8 text-center">
           <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-full bg-teal text-3xl text-cream">✓</span>
           <p className="text-lg font-bold">{done}</p>
           <PrimaryButton type="button" onClick={() => setDone(null)}>আরেকটি বিক্রি</PrimaryButton>
@@ -107,7 +107,7 @@ export default function NewSalePage() {
           <input placeholder="যেমন: ৮ম শ্রেণির বই সেট" value={details} onChange={(e) => setDetails(e.target.value)} className={inputClass} autoFocus />
         </Field>
       ) : (
-        <button type="button" onClick={() => setShowDetails(true)} className="self-start text-[15px] font-semibold text-teal">
+        <button type="button" onClick={() => setShowDetails(true)} className="self-start text-[15px] font-semibold text-teal-ink">
           + কী কী নিলেন লিখুন (ইচ্ছা হলে)
         </button>
       )}
@@ -124,7 +124,7 @@ export default function NewSalePage() {
               <input type="date" min={todayISO()} value={dueDate} onChange={(e) => setDueDate(e.target.value)} className={inputClass} />
             </Field>
           </div>
-          <p className="text-[15px]">বাকি থাকছে <strong className="text-red">{taka(due)}</strong></p>
+          <p className="text-[15px]">বাকি থাকছে <strong className="text-red-ink">{taka(due)}</strong></p>
           <div className="flex flex-col gap-1.5">
             <span className="text-[13px] font-semibold text-muted">তারিখ পার হলে কবে মনে করিয়ে SMS যাবে</span>
             <Segmented label="মনে করানোর সময়" value={remind} onChange={setRemind} options={[...reminders]} />
