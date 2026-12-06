@@ -1,0 +1,4 @@
+# Only the settings this project needs. The send-sms function checks its own
+# callers (cron secret or a signed-in staff member), so the gateway JWT check is off.
+[functions.send-sms]
+verify_jwt = false

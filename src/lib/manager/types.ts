@@ -44,6 +44,8 @@ export type Summary = {
   overdueCount: number;
 };
 
+export type SmsStatus = { pending: number; failed: number; sent30d: number };
+
 export interface ShopStore {
   readonly mode: "demo" | "live";
   // auth
@@ -65,4 +67,7 @@ export interface ShopStore {
   deleteExpense(id: string): Promise<void>;
   // overview
   summary(): Promise<Summary>;
+  // SMS sending (step 4)
+  smsStatus(): Promise<SmsStatus>;
+  retryFailedSms(): Promise<void>;
 }

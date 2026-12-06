@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { ErrorNote, Field, inputClass, PageHeader, PrimaryButton, Segmented } from "@/components/manage/ui";
 import { parseAmount, taka } from "@/lib/bn";
-import { normalizePhone, receiptSms } from "@/lib/manager/baki";
+import { normalizePhone, receiptSms, smsParts } from "@/lib/manager/baki";
 import { addDays, todayISO } from "@/lib/manager/dates";
 import { getStore } from "@/lib/manager/store";
 
@@ -136,7 +136,7 @@ export default function NewSalePage() {
         <section className="flex flex-col gap-1.5">
           <label className="flex items-center gap-2.5 text-[15px] font-semibold">
             <input type="checkbox" checked={sendSms} onChange={(e) => setSendSms(e.target.checked)} className="size-5 accent-[var(--teal)]" />
-            ক্রেতাকে SMS পাঠান
+            ক্রেতাকে SMS পাঠান <span className="font-normal text-muted">({smsParts(sms) === 1 ? "১টি SMS" : `${smsParts(sms)}টি SMS`})</span>
           </label>
           {sendSms && <p className="rounded-2xl bg-mint px-4 py-2.5 text-sm leading-relaxed text-teal-deep">{sms}</p>}
         </section>

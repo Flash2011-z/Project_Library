@@ -11,9 +11,9 @@ import { getStore } from "@/lib/manager/store";
 
 export default function Overview() {
   const store = getStore();
-  const { data, error } = useLoad(async () => {
-    const [summary, baki] = await Promise.all([store.summary(), store.listOpenBaki()]);
-    return { summary, dueToday: baki.filter((s) => bakiStatus(s) !== "soon").slice(0, 4) };
+  const { data, error, reload } = useLoad(async () => {
+    const [summary, baki, sms] = await Promise.all([store.summary(), store.listOpenBaki(), store.smsStatus()]);
+    return { summary, sms, dueToday: baki.filter((s) => bakiStatus(s) !== "soon").slice(0, 4) };
   });
 
   return (
@@ -79,6 +79,19 @@ export default function Overview() {
               </Link>
             ))}
           </div>
+
+          <section aria-label="SMS" className="flex items-center gap-3 rounded-2xl border-[1.5px] border-line bg-card px-4 py-3 text-sm">
+            <span className="flex-1">
+              <strong>SMS</strong>
+              {store.mode === "demo"
+                ? ` · ডেমোতে কোনো SMS যায় না (${toBn(data.sms.pending)}টি তৈরি হয়েছে)`
+                : ` · ৩০ দিনে ${toBn(data.sms.sent30d)}টি গেছে${data.sms.pending ? ` · ${toBn(data.sms.pending)}টি যাচ্ছে` : ""}`}
+              {data.sms.failed > 0 && <span className="font-bold text-red-deep"> · {toBn(data.sms.failed)}টি যায়নি</span>}
+            </span>
+            {data.sms.failed > 0 && (
+              <button type="button" onClick={() => store.retryFailedSms().then(reload)} className="h-10 rounded-xl bg-teal px-3 font-bold text-cream">আবার পাঠান</button>
+            )}
+          </section>
 
           <section aria-labelledby="due-today" className="flex flex-col gap-2">
             <h2 id="due-today" className="text-lg font-bold">আজ বা আগে টাকা দেওয়ার কথা</h2>

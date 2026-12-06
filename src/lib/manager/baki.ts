@@ -25,17 +25,28 @@ export function normalizePhone(input: string): string | null {
   return /^01[3-9]\d{8}$/.test(local) ? local : null;
 }
 
-export function receiptSms(name: string, total: number, due: number, dueDate: string | null): string {
-  const who = name.trim() ? `${name.trim()}, ` : "";
+// Bangla SMS use Unicode: one SMS holds 70 characters, longer ones are split into
+// 67-character parts and each part is charged. These templates stay within one SMS.
+
+/** How many SMS parts a message costs (Unicode counting). */
+export function smsParts(text: string): number {
+  const n = text.length;
+  return n <= 70 ? 1 : Math.ceil(n / 67);
+}
+
+const money = (n: number) => "৳" + toBn(n.toLocaleString("en-IN"));
+
+export function receiptSms(_name: string, total: number, due: number, dueDate: string | null): string {
   if (due > 0) {
-    const when = dueDate ? ` পরিশোধের তারিখ ${bnDate(dueDate)}।` : "";
-    return `${shop.name}: ${who}আজ ৳${toBn(total)} এর বই নিয়েছেন, বাকি ৳${toBn(due)}।${when} ধন্যবাদ।`;
+    return dueDate
+      ? `${shop.name}: বাকি ${money(due)} রইল, দেবেন ${bnDate(dueDate)}। ধন্যবাদ।`
+      : `${shop.name}: বাকি ${money(due)} রইল। ধন্যবাদ।`;
   }
-  return `${shop.name}: ${who}আজ ৳${toBn(total)} এর কেনাকাটার জন্য ধন্যবাদ। আবার আসবেন।`;
+  return `${shop.name}: ${money(total)} এর কেনাকাটার জন্য ধন্যবাদ।`;
 }
 
 export function reminderSms(s: SaleBalance): string {
-  const who = s.customerName ? `${s.customerName}, ` : "";
-  const when = s.dueDate ? `${bnDate(s.dueDate)} তারিখে ` : "";
-  return `${shop.name}: ${who}আপনার ৳${toBn(s.due)} বাকি ${when}দেওয়ার কথা ছিল। সুবিধামতো সময়ে পরিশোধ করুন। ধন্যবাদ।`;
+  return s.dueDate
+    ? `${shop.name}: আপনার ${money(s.due)} বাকি, কথা ছিল ${bnDate(s.dueDate)}।`
+    : `${shop.name}: আপনার ${money(s.due)} বাকি আছে। সুবিধামতো দিয়ে যাবেন।`;
 }
