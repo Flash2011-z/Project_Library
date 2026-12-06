@@ -16,21 +16,47 @@ export const stockInfo: Record<Stock, { label: string; className: string }> = {
   out: { label: "শেষ, আনিয়ে দেওয়া যাবে", className: "bg-blush text-red-deep" },
 };
 
-// One place to swap the data source later (step 3: the shop manager's database).
-export function getBooks(): Book[] {
-  return books;
+type BookRow = {
+  id: string; title: string; level: LevelId; class_label: string; subject: string; grp: string | null;
+  publisher: string; edition: string; price: number | null; stock: Stock; color: Book["color"]; is_new: boolean;
+};
+
+let cache: Promise<Book[]> | null = null;
+
+/**
+ * The public site's only data source. Runs at build time.
+ * With Supabase keys set it reads the books your father manages; otherwise the sample list.
+ */
+export function getBooks(): Promise<Book[]> {
+  cache ??= loadBooks();
+  return cache;
 }
 
-export function getBook(id: string): Book | undefined {
-  return books.find((b) => b.id === id);
+async function loadBooks(): Promise<Book[]> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return books;
+  const res = await fetch(`${url}/rest/v1/books?select=*&published=eq.true&order=updated_at.desc`, {
+    headers: { apikey: key, Authorization: `Bearer ${key}` },
+  });
+  if (!res.ok) throw new Error(`Could not load books from Supabase: ${res.status}`);
+  const rows = (await res.json()) as BookRow[];
+  return rows.map((r) => ({
+    id: r.id, title: r.title, level: r.level, classLabel: r.class_label, subject: r.subject, group: r.grp ?? undefined,
+    publisher: r.publisher, edition: r.edition, price: r.price, stock: r.stock, color: r.color, isNew: r.is_new,
+  }));
 }
 
-export function getNewBooks(): Book[] {
-  return books.filter((b) => b.isNew);
+export async function getBook(id: string): Promise<Book | undefined> {
+  return (await getBooks()).find((b) => b.id === id);
 }
 
-export function getRelated(book: Book, count = 2): Book[] {
-  return books
+export async function getNewBooks(): Promise<Book[]> {
+  return (await getBooks()).filter((b) => b.isNew).slice(0, 8);
+}
+
+export async function getRelated(book: Book, count = 2): Promise<Book[]> {
+  return (await getBooks())
     .filter((b) => b.id !== book.id && (b.level === book.level || b.subject === book.subject))
     .slice(0, count);
 }

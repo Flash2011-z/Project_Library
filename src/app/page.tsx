@@ -12,9 +12,9 @@ import { getBooks, getNewBooks, levels } from "@/lib/catalog";
 const levelColors = ["bg-red", "bg-teal", "bg-[#c7820c]", "bg-plum", "bg-[#2a1a14]"];
 const listMessage = "আসসালামু আলাইকুম। আমার সন্তানের স্কুলের বইয়ের তালিকা পাঠাচ্ছি। পুরো সেট কত পড়বে জানাবেন?";
 
-export default function Home() {
-  const newBooks = getNewBooks();
-  const heroBooks = getBooks().filter((b) => b.color !== "red").slice(3, 6);
+export default async function Home() {
+  const newBooks = await getNewBooks();
+  const heroBooks = (await getBooks()).filter((b) => b.color !== "red").slice(3, 6);
 
   return (
     <>

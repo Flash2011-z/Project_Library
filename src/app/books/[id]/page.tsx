@@ -12,20 +12,20 @@ import { askMessage, getBook, getBooks, getRelated } from "@/lib/catalog";
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return getBooks().map((b) => ({ id: b.id }));
+export async function generateStaticParams() {
+  return (await getBooks()).map((b) => ({ id: b.id }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/books/[id]">): Promise<Metadata> {
-  const book = getBook((await params).id);
+  const book = await getBook((await params).id);
   return book ? { title: `${book.title}, ${book.classLabel}` } : {};
 }
 
 export default async function BookPage({ params }: PageProps<"/books/[id]">) {
-  const book = getBook((await params).id);
+  const book = await getBook((await params).id);
   if (!book) notFound();
 
-  const related = getRelated(book);
+  const related = await getRelated(book);
   const message = askMessage(book);
   const facts = [
     { k: "শ্রেণি", v: book.classLabel },

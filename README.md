@@ -3,7 +3,7 @@
 Website for Islamia Library, a textbook shop in Rayenda Bazar, Sarankhola, Bagerhat.
 
 - **Public site** (this code, step 2): a phone-first catalog of textbooks by class. Customers browse and tap a button that opens the shop's WhatsApp with a message already written.
-- **Shop manager** (step 3, coming next): a private Bangla app for sales, expenses, the baki ledger and SMS.
+- **Shop manager** at `/manage/`: a private Bangla app for sales, expenses, the baki ledger and the book list. It runs in demo mode until Supabase is connected. See [docs/SETUP.md](docs/SETUP.md).
 
 Built with Next.js 16, Tailwind CSS 4 and TypeScript. The public site is exported as static files, so it can be hosted free on Cloudflare Pages.
 
@@ -25,10 +25,14 @@ npm run dev      # open http://localhost:3000
 | Classes / levels and stock labels | `src/lib/catalog.ts` |
 | Colours, fonts, dark mode | `src/app/globals.css` |
 | Home page | `src/app/page.tsx` |
+| Shop manager pages | `src/app/manage/` |
+| Manager data (demo and Supabase) | `src/lib/manager/` |
+| Database tables and security rules | `supabase/migrations/0001_shop.sql` |
+| SMS wording | `src/lib/manager/baki.ts` |
 | Catalog with search and class filter | `src/app/books/` |
 | Book page | `src/app/books/[id]/page.tsx` |
 
-`src/lib/catalog.ts` is the only place pages get book data from. In step 3 it will read from the shop manager's database instead of `src/data/books.ts`.
+`src/lib/catalog.ts` is the only place pages get book data from. With Supabase keys set, it reads the books your father manages; without them it uses the sample list in `src/data/books.ts`.
 
 ## Build and deploy
 
