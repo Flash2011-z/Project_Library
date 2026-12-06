@@ -69,12 +69,12 @@ export default function Overview() {
 
           <div className="grid grid-cols-3 gap-2.5">
             {[
-              { href: "/manage/sale/", label: "নতুন বিক্রি", sym: "+", c: "bg-teal", b: "border-teal-ink" },
-              { href: "/manage/expenses/#new", label: "খরচ লিখুন", sym: "−", c: "bg-[#c7820c]", b: "border-[#c7820c]" },
-              { href: "/manage/baki/", label: "বাকির খাতা", sym: "৳", c: "bg-red", b: "border-red" },
+              { href: "/manage/sale/", label: "নতুন বিক্রি", sym: "+", c: "bg-mint text-teal-ink" },
+              { href: "/manage/expenses/#new", label: "খরচ লিখুন", sym: "−", c: "bg-sand text-marigold-deep" },
+              { href: "/manage/baki/", label: "বাকির খাতা", sym: "৳", c: "bg-blush text-red-ink" },
             ].map((a) => (
-              <Link key={a.href} href={a.href} className={`flex h-24 flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed ${a.b} bg-card text-sm font-bold`}>
-                <span aria-hidden="true" className={`flex size-9 items-center justify-center rounded-full text-xl text-cream ${a.c}`}>{a.sym}</span>
+              <Link key={a.href} href={a.href} className="flex h-24 flex-col items-center justify-center gap-1.5 rounded-2xl border-[1.5px] border-line bg-card text-sm font-bold transition-transform active:scale-[0.98]">
+                <span aria-hidden="true" className={`flex size-10 items-center justify-center rounded-full text-2xl font-bold ${a.c}`}>{a.sym}</span>
                 {a.label}
               </Link>
             ))}

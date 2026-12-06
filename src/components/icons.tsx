@@ -73,3 +73,12 @@ export const LedgerIcon = (p: IconProps) => (
 export const WalletIcon = (p: IconProps) => (
   <Svg {...p}><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z" /><path d="M4 7l11-3v3M16 13.5h.01" /></Svg>
 );
+export const CapIcon = (p: IconProps) => (
+  <Svg {...p}><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v5" /></Svg>
+);
+export const PaperIcon = (p: IconProps) => (
+  <Svg {...p}><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6M10 17h6" /></Svg>
+);
+export const MoonIcon = (p: IconProps) => (
+  <Svg {...p}><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></Svg>
+);
